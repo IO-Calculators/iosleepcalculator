@@ -164,4 +164,13 @@
     runClockEngine();
   </script>
 </body>
+   <script>
+    function updateTabTitle() {
+      const currentTime = new Date().toLocaleTimeString();
+      document.title = "Time: " + currentTime;
+    }
+    setInterval(updateTabTitle, 1000);
+    updateTabTitle();
+  </script>
+ 
 </html>
