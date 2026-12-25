@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>IO Sleep Calculator</title>
-  <meta name="description" content="Find the exact bedtime or wake-up time based on 90-minute sleep cycles so you wake up refreshed and energized.">
+  <title>IO Calculators - Sleep Calculator</title>
+  <meta name="description" content="Want to wake up in a good shape? Find out the perfect bedtime or wake up time to rise feeling refreshed and energized.">
   <link rel="canonical" href="https://iosleepcalculator.com/">
 
   <meta property="og:title" content="IO Sleep Calculator">
@@ -18,9 +18,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: linear-gradient(180deg, #040c24 0%, #081232 100%); color: #ffffff; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 15px; overflow-x: hidden; position: relative; }
     .stars-bg { position: absolute; top: 0; left: 0; width: 100%; height: 220px; pointer-events: none; background-image: radial-gradient(1px 1px at 25px 30px, #fff, transparent), radial-gradient(1px 1px at 75px 120px, #fff, transparent), radial-gradient(1.5px 1.5px at 140px 60px, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 220px 40px, #fff, transparent), radial-gradient(1.5px 1.5px at 290px 150px, rgba(255,255,255,0.7), transparent), radial-gradient(1px 1px at 320px 90px, #fff, transparent); opacity: 0.55; }
-    .container { width: 100%; max-width: 1280px; text-align: center; padding-bottom: 36px; position: relative; z-index: 1; }
+    .container { width: 100%; max-width: 1280px; text-align: center; padding-bottom: 30px; position: relative; z-index: 1; }
 
-    .header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 15px; margin-bottom: 24px; position: relative; }
+    .header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 15px; margin-bottom: 25px; position: relative; }
     .logo-wrapper { transform: scaleX(-1); display: inline-block; position: relative; }
     .logo-icon { font-size: 2.1rem; color: #fde047; filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.4)); animation: floatMoonFast 2.2s ease-in-out infinite; display: inline-block; }
     .sleep-indicator { position: absolute; top: -6px; right: -10px; font-size: 0.65rem; color: rgba(255, 255, 255, 0.85); font-weight: 600; transform: scaleX(-1); animation: sleepFadeStraight 2.5s infinite ease-in-out; letter-spacing: 0.5px; pointer-events: none; }
@@ -35,61 +35,67 @@
     /* Clean AdSense-ready reserved slots (zero Adsterra) */
     .ads-container, .adsense-slot { width: 100%; min-height: 90px; margin: 16px auto 24px; }
 
-    .section-title { font-size: 1.25rem; font-weight: 400; margin-bottom: 20px; color: #ffffff; }
+    .section-title { font-size: 1.25rem; font-weight: 400; margin-bottom: 20px; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .picker-outer-card { border: 1px solid rgba(223, 199, 132, 0.62); border-radius: 14px; background: #050c21; padding: 0 10px; width: 86%; margin: 0 auto 25px auto; position: relative; }
     .wheel-picker-frame { display: flex; justify-content: center; align-items: center; height: 140px; position: relative; overflow: hidden; mask-image: linear-gradient(to bottom, transparent 0%, white 32%, white 68%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, white 32%, white 68%, transparent 100%); }
     .selection-indicator-bar { position: absolute; left: 0; right: 0; top: 51px; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); pointer-events: none; z-index: 5; }
     .picker-column-scroller { flex: 1; height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; z-index: 2; -webkit-overflow-scrolling: touch; }
     .picker-column-scroller::-webkit-scrollbar { display: none; }
     .picker-column-scroller ul { list-style: none; padding: 51px 0; }
-    .picker-column-scroller li { height: 38px; line-height: 38px; font-size: 1.05rem; font-weight: 400; color: rgba(255, 255, 255, 0.22); scroll-snap-align: center; cursor: pointer; text-align: center; }
+    .picker-column-scroller li { height: 38px; line-height: 38px; font-size: 1.05rem; font-weight: 400; color: rgba(255, 255, 255, 0.22); scroll-snap-align: center; cursor: pointer; text-align: center; transition: color 0.1s ease, font-weight 0.1s ease; }
     .picker-column-scroller li.selected { color: #ffffff !important; font-size: 1.22rem !important; font-weight: 600 !important; }
 
-    .btn-action-primary, .btn-action-secondary { width: 70%; margin: 0 auto; background-color: #e9dba5; color: #040c24; border: none; border-radius: 8px; padding: 10px 14px; font-size: 1.02rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-action-primary, .btn-action-secondary { width: 70%; margin: 0 auto; background-color: #e9dba5; color: #040c24; border: none; border-radius: 8px; padding: 8px 12px; font-size: 1.02rem; font-weight: 400; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .secondary-trigger-panel { margin-top: 25px; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 20px; }
-    .secondary-trigger-panel h3 { font-size: 1.2rem; color: #ffffff; font-weight: 400; margin-bottom: 14px; }
+    .secondary-trigger-panel h3 { font-size: 1.2rem; color: #ffffff !important; font-weight: 400; margin-bottom: 14px; }
     .btn-icon-svg { width: 15px; height: 15px; }
 
     .view-panel { display: none; }
     #view-input { display: block; }
 
-    .result-heading { color: #e9dba5; font-size: 1.68rem; font-weight: 600; margin-top: 5px; margin-bottom: 12px; }
-    .result-caption { font-size: 0.94rem; line-height: 1.55; color: #ffffff; margin-bottom: 24px; padding: 0 10px; }
+    .result-heading { color: #e9dba5 !important; font-size: 1.68rem; font-weight: 600; margin-top: 5px; margin-bottom: 12px; }
+    .result-caption { font-size: 0.94rem; line-height: 1.55; color: #ffffff !important; margin-bottom: 24px; padding: 0 10px; }
     .grid-matrix-suggested { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; padding: 0 14px; }
-    .matrix-slot-card { background: #0f193e; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 6px; }
-    .time-text-wrapper { font-size: 1.05rem; font-weight: 600; color: #ffffff; white-space: nowrap; }
-    .badge-pill-style { font-size: 0.65rem; color: #dfc784; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
+    .matrix-slot-card { background: #0f193e; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; height: 48px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 0 6px; }
+    .matrix-slot-card.primary-highlight { border-color: rgba(255, 255, 255, 0.06); background: #0d1a44; }
+    .matrix-slot-card .time-text-wrapper { font-size: 1.05rem; font-weight: 600; color: #ffffff !important; white-space: nowrap; display: inline-block; }
+    .badge-pill-style { font-size: 0.65rem; color: #dfc784 !important; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
     .grid-matrix-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; padding: 0 14px; }
     .sub-group-row { display: flex; gap: 8px; justify-content: space-between; width: 100%; }
-    .secondary-slot-card { background: #0f193e; border-radius: 6px; height: 38px; line-height: 38px; flex: 1; font-size: 0.82rem; font-weight: 600; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.04); text-align: center; white-space: nowrap; }
-    .educational-footer-note { font-size: 0.94rem; color: #ffffff; line-height: 1.6; margin-bottom: 30px; text-align: center; padding: 0 14px; }
+    .secondary-slot-card { background: #0f193e; border-radius: 6px; height: 38px; line-height: 38px; flex: 1; font-size: 0.82rem; font-weight: 600; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.04); text-align: center; white-space: nowrap; }
+    .educational-footer-note { font-size: 0.94rem; color: #ffffff !important; line-height: 1.6; margin-bottom: 30px; text-align: center; padding: 0 14px; font-weight: 400; }
 
-    .share-section { margin: 26px auto; }
-    .share-section h3 { font-size: 18px; color: #ffffff; margin-bottom: 14px; }
-    .share-buttons { display: flex; gap: 15px; justify-content: center; align-items: center; }
+    .share-section { text-align: center; margin: 25px auto; color: #ffffff; font-size: 18px; }
+    .share-buttons { display: flex; gap: 15px; justify-content: center; align-items: center; margin-top: 12px; }
     .share-buttons a { width: 50px; height: 50px; background-color: #e8d085; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; }
 
-    .seo-article { max-width: 900px; margin: 28px auto 0; padding: 0 15px; text-align: left; }
+    .seo-article { max-width: 900px; margin: 24px auto 0; padding: 0 15px; text-align: left; }
     .seo-article h2 { font-size: 1.35rem; color: #ffffff; margin-bottom: 14px; text-align: center; font-weight: 700; }
-    .seo-article h3 { font-size: 1.12rem; color: #e9dba5; margin: 14px 0 8px; font-weight: 600; }
-    .seo-article p, .seo-article li { font-size: 1rem; line-height: 1.8; color: #f4f4f4; margin-bottom: 12px; }
-    .seo-article ul { padding-left: 22px; }
+    .seo-article h3 { font-size: clamp(16px, 4vw, 24px); color: #e9dba5; margin: 16px 0 10px; font-weight: 600; line-height: 1.3; }
+    .seo-article p { font-size: 1.05rem; line-height: 1.85; color: #f4f4f4; margin-bottom: 16px; }
     .seo-article a { color: #e9dba5; text-decoration: underline; }
 
-    summary { cursor: pointer; text-decoration: underline; display: flex; justify-content: space-between; align-items: center; width: 100%; list-style: none; padding: 14px 0; }
+    summary { cursor: pointer; text-decoration: underline; display: flex; justify-content: space-between; align-items: center; width: 100%; list-style: none; padding: 12px 0; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "→"; font-size: 1.3em; flex-shrink: 0; }
+    summary h3 { margin: 0; display: inline-block; width: 85%; color: #ffffff; }
+    summary::after { content: "→"; font-size: clamp(1.2em, 5vw, 1.8em); flex-shrink: 0; }
 
-    .footer-copy { width: 100%; text-align: center; margin-top: 34px; font-size: 0.9rem; color: #ffffff; }
+    .footer-copy { width: 100%; text-align: center; margin-top: 28px; font-size: 0.9rem; color: #ffffff; }
     .footer-copy a { color: #ffffff; text-decoration: underline; margin-left: 4px; }
 
     .clock-container { display: inline-block; position: relative; width: 34px; height: 34px; margin: 0 4px 0 5px; vertical-align: middle; }
 
     @media (min-width: 768px) {
-      .container { max-width: 1100px; width: 95%; }
+      .container { max-width: 1100px; width: 95%; margin: 0 auto; }
       .picker-outer-card { max-width: 500px; width: 100%; }
       .btn-action-primary, .btn-action-secondary { max-width: 420px; width: 100%; }
-      .grid-matrix-suggested, .grid-matrix-secondary, .ads-container, .adsense-slot { max-width: 900px; }
+      .grid-matrix-suggested, .grid-matrix-secondary, .section-title, .result-caption, .educational-footer-note, .ads-container, .adsense-slot { max-width: 900px; margin-left: auto; margin-right: auto; }
+    }
+    @media (min-width: 1200px) {
+      .container { max-width: 1280px; }
+      .header h1 { font-size: 2.4rem; }
+      .section-title { font-size: 1.6rem; }
+      .grid-matrix-suggested, .grid-matrix-secondary { gap: 18px; }
     }
   </style>
 
@@ -218,8 +224,10 @@
         <div class="sub-group-row"><div class="secondary-slot-card" id="slot-matrix-5">3:15 PM</div><div class="secondary-slot-card" id="slot-matrix-6">4:45 PM</div></div>
       </div>
       <p class="educational-footer-note">If you wake up at one of these times, you'll rise in between 90-minute sleep cycles. A good night's sleep consists of 5-6 complete sleep cycles.</p>
-      <div class="adsense-slot" data-ad-slot="results-mid"></div>
-      <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Go back</button>
+      <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">
+        Go back
+        <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"></path></svg>
+      </button>
     </div>
 
     <div class="share-section">
@@ -237,55 +245,46 @@
       </div>
     </div>
 
+    <!-- AdSense Mid Slot -->
     <div class="adsense-slot" data-ad-slot="mid-banner"></div>
 
     <section class="seo-article" id="guides-section">
       <h2>How does it work ?</h2>
       <details>
-        <summary><h3>How to Use the IO Sleep Calculator to Find Your Ideal Bedtime</h3></summary>
-        <p>Human sleep cycles average 90 minutes, plus roughly 15 minutes to fall asleep. Select your wake-up time and tap <strong>Calculate bedtime</strong> to see 5–6 cycle options. <a href="/how-to-find-ideal-bedtime.html">Read full guide</a></p>
+        <summary><h3><strong>How to Use the IO Sleep Calculator to Find Your Ideal Bedtime</strong></h3></summary>
+        <p>Human sleep cycles last roughly 90 minutes, plus an average 15-minute drift-off buffer. Select your wake-up time and tap <strong>Calculate bedtime</strong> to see 5–6 cycle options. <a href="/how-to-find-ideal-bedtime.html">Read full guide</a></p>
       </details>
       <details>
-        <summary><h3>How to Use the IO Sleep Calculator to Determine Your Wake-Up Time</h3></summary>
-        <p>Tap <strong>Calculate wake-up time</strong> to calculate forward from the current time plus a 15-minute drift-off buffer. <a href="/how-to-determine-wake-up-time.html">Read full guide</a></p>
+        <summary><h3><strong>How to Use the IO Sleep Calculator to Determine Your Wake-Up Time</strong></h3></summary>
+        <p>Tap <strong>Calculate wake-up time</strong> to calculate forward from the current time plus a 15-minute buffer. <a href="/how-to-determine-wake-up-time.html">Read full guide</a></p>
       </details>
       <details>
-        <summary><h3>Better Rest Before Your Big Day: 5 Simple Ways to Sleep Well</h3></summary>
-        <ul>
-          <li>Avoid forcing sleep; reset in dim light if awake past 20 minutes.</li>
-          <li>Dim screens an hour before bed.</li>
-          <li>Limit late caffeine and alcohol.</li>
-          <li>Keep the bedroom cool, dark, and quiet.</li>
-          <li>Keep a consistent wake-up anchor.</li>
-        </ul>
-        <p><a href="/sleep-well-tips.html">Read full guide</a></p>
+        <summary><h3><strong>Better Rest Before Your Big Day: 5 Simple Ways to Sleep Well</strong></h3></summary>
+        <p>Avoid forcing sleep, dim screens before bed, limit late caffeine/alcohol, keep your room cool and dark, and protect your wake-up time. <a href="/sleep-well-tips.html">Read full guide</a></p>
       </details>
       <details>
-        <summary><h3>Understanding How Sleep Cycles Work</h3></summary>
+        <summary><h3><strong>Understanding How Sleep Cycles Work</strong></h3></summary>
         <p>Each night moves through N1, N2, N3 (deep sleep), and REM stages. Waking between cycles reduces grogginess. <a href="/how-sleep-cycles-work.html">Read full guide</a></p>
       </details>
       <details>
-        <summary><h3>Understanding How IO Calculators Works</h3></summary>
-        <p>IO Sleep Calculator aligns sleep and wake-up intervals with natural 90-minute cycles. <a href="/understanding-how-io-calculators-works.html">Read full guide</a></p>
+        <summary><h3><strong>Understanding How IO Calculators Works</strong></h3></summary>
+        <p>IO Calculators aligns sleep and wake-up intervals with natural 90-minute cycles. <a href="/understanding-how-io-calculators-works.html">Read full guide</a></p>
       </details>
     </section>
 
     <div class="footer-copy" id="site-footer">
-      © <strong>IO Sleep Calculator |</strong>
+      © <strong>IO Calculators |</strong>
       <a href="/privacy-policy.html"><strong>Terms and Privacy Policy</strong></a>
     </div>
   </div>
 
   <script>
-    function updateTabTitle24h() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      document.title = `Time: ${hh}:${mm}:${ss}`;
+    function updateTabTitle() {
+      const currentTime = new Date().toLocaleTimeString();
+      document.title = "Time: " + currentTime;
     }
-    setInterval(updateTabTitle24h, 1000);
-    updateTabTitle24h();
+    setInterval(updateTabTitle, 1000);
+    updateTabTitle();
 
     function runClockEngine() {
       const now = new Date();
@@ -315,21 +314,21 @@
       const massiveHoursTrack = [];
       for (let i = 0; i < 30; i++) massiveHoursTrack.push(...hoursBase);
       massiveHoursTrack.forEach((hr, idx) => {
-        const li = document.createElement('li');
-        li.innerText = hr;
-        if (idx === 173) li.className = 'selected';
-        hrList.appendChild(li);
+        const itemNode = document.createElement('li');
+        itemNode.innerText = hr;
+        if (idx === 173) itemNode.className = 'selected';
+        hrList.appendChild(itemNode);
       });
 
       const minutesBase = [];
-      for (let m = 0; m <= 59; m++) minutesBase.push(m < 10 ? '0' + m : String(m));
+      for (let m = 0; m <= 59; m++) minutesBase.push(m < 10 ? '0' + m : m.toString());
       const massiveMinutesTrack = [];
       for (let i = 0; i < 30; i++) massiveMinutesTrack.push(...minutesBase);
       massiveMinutesTrack.forEach((min, idx) => {
-        const li = document.createElement('li');
-        li.innerText = min;
-        if (idx === 930) li.className = 'selected';
-        minList.appendChild(li);
+        const itemNode = document.createElement('li');
+        itemNode.innerText = min;
+        if (idx === 930) itemNode.className = 'selected';
+        minList.appendChild(itemNode);
       });
     }
 
@@ -368,15 +367,47 @@
           if (selectedAmpm === 'PM' && hr !== 12) hr += 12;
           if (selectedAmpm === 'AM' && hr === 12) hr = 0;
           dateAnchorInstance.setHours(hr, min, 0, 0);
-          document.getElementById('lbl-title').innerText = 'Bedtime';
+          document.getElementById('lbl-title').innerText = "Bedtime";
           document.getElementById('lbl-desc').innerHTML = `The average human takes 15 minutes to fall asleep.<br>To wake up refreshed at <span style="color:#e9dba5; font-weight:700;">${selectedHr}:${selectedMin} ${selectedAmpm}</span>, you need to go to sleep at one of the following times:`;
           calculateCycleOutputs(dateAnchorInstance, [555, 465, 375, 285, 195, 105], true);
         } else {
-          document.getElementById('lbl-title').innerText = 'Wake-up time';
+          document.getElementById('lbl-title').innerText = "Wake-up time";
           document.getElementById('lbl-desc').innerHTML = `The average human takes 15 minutes to fall asleep.<br>If you go to sleep right now, you should try to wake up at one of the following times:`;
           const bufferTime = new Date(dateAnchorInstance.getTime() + 15 * 60000);
           calculateCycleOutputs(bufferTime, [540, 450, 360, 270, 180, 90], false);
         }
         document.getElementById('view-input').style.display = 'none';
         document.getElementById('view-results').style.display = 'block';
-        window.scrollTo(0, 0
+        window.scrollTo(0, 0);
+      }, 200);
+    }
+
+    function calculateCycleOutputs(baseDate, sequenceIntervals, isBackwardCalculation) {
+      sequenceIntervals.forEach((totalMinutesOffset, matrixIdx) => {
+        const offsetMillis = totalMinutesOffset * 60000;
+        const finalTargetDate = new Date(isBackwardCalculation ? (baseDate.getTime() - offsetMillis) : (baseDate.getTime() + offsetMillis));
+        let outHr = finalTargetDate.getHours();
+        const outMin = String(finalTargetDate.getMinutes()).padStart(2, '0');
+        const outAmpm = outHr >= 12 ? 'PM' : 'AM';
+        outHr = outHr % 12 || 12;
+        const resultFormattedString = `${outHr}:${outMin} ${outAmpm}`;
+        const el = document.getElementById(`slot-matrix-${matrixIdx + 1}`);
+        if (matrixIdx < 2 && el.firstChild) {
+          el.firstChild.textContent = resultFormattedString;
+        } else {
+          el.innerText = resultFormattedString;
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      compileContinuousDataWheels();
+      connectScrollSnapProcessors('scroll-hr', 12);
+      connectScrollSnapProcessors('scroll-min', 60);
+      connectScrollSnapProcessors('scroll-ampm', 0);
+      document.getElementById('scroll-hr').scrollTop = 173 * 38;
+      document.getElementById('scroll-min').scrollTop = 930 * 38;
+    });
+  </script>
+</body>
+</html>
