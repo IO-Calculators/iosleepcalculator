@@ -18,14 +18,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: linear-gradient(180deg, #040c24 0%, #081232 100%); color: #ffffff; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 15px; overflow-x: hidden; position: relative; }
     .stars-bg { position: absolute; top: 0; left: 0; width: 100%; height: 220px; pointer-events: none; background-image: radial-gradient(1px 1px at 25px 30px, #fff, transparent), radial-gradient(1px 1px at 75px 120px, #fff, transparent), radial-gradient(1.5px 1.5px at 140px 60px, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 220px 40px, #fff, transparent), radial-gradient(1.5px 1.5px at 290px 150px, rgba(255,255,255,0.7), transparent), radial-gradient(1px 1px at 320px 90px, #fff, transparent); opacity: 0.55; }
-    .container { width: 100%; max-width: 1280px; text-align: center; padding-bottom: 40px; position: relative; z-index: 1; }
+    .container { width: 100%; max-width: 1280px; text-align: center; padding-bottom: 36px; position: relative; z-index: 1; }
 
-    /* Unified Top Nav */
-    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; margin-bottom: 18px; padding: 10px 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; font-size: 0.85rem; }
-    .top-nav a { color: #e9dba5; text-decoration: none; font-weight: 500; }
-    .top-nav a:hover { text-decoration: underline; }
-
-    .header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; margin-bottom: 22px; position: relative; }
+    .header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 15px; margin-bottom: 24px; position: relative; }
     .logo-wrapper { transform: scaleX(-1); display: inline-block; position: relative; }
     .logo-icon { font-size: 2.1rem; color: #fde047; filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.4)); animation: floatMoonFast 2.2s ease-in-out infinite; display: inline-block; }
     .sleep-indicator { position: absolute; top: -6px; right: -10px; font-size: 0.65rem; color: rgba(255, 255, 255, 0.85); font-weight: 600; transform: scaleX(-1); animation: sleepFadeStraight 2.5s infinite ease-in-out; letter-spacing: 0.5px; pointer-events: none; }
@@ -37,8 +32,8 @@
     .header h1 .bold-text::after { content: "💤"; position: absolute; right: -10px; top: -8px; font-size: 0.68rem; animation: starTwinklePulse 1.8s infinite ease-in-out; pointer-events: none; }
     @keyframes starTwinklePulse { 0% { transform: scale(0.8) rotate(0deg); opacity: 0.6; } 50% { transform: scale(1.2) rotate(15deg); opacity: 1; } 100% { transform: scale(0.8) rotate(0deg); opacity: 0.6; } }
 
-    /* AdSense-ready reserved slots (no Adsterra scripts) */
-    .ads-container, .adsense-slot { width: 100%; background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(223, 199, 132, 0.22); border-radius: 8px; min-height: 90px; margin: 18px auto 24px; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.35); font-size: 0.78rem; }
+    /* Clean AdSense-ready reserved slots (zero border/label clutter) */
+    .ads-container, .adsense-slot { width: 100%; min-height: 90px; margin: 16px auto 24px; }
 
     .section-title { font-size: 1.25rem; font-weight: 400; margin-bottom: 20px; color: #ffffff; }
     .picker-outer-card { border: 1px solid rgba(223, 199, 132, 0.62); border-radius: 14px; background: #050c21; padding: 0 10px; width: 86%; margin: 0 auto 25px auto; position: relative; }
@@ -76,19 +71,19 @@
     .policy-static-layout a { color: #e9dba5; text-decoration: underline; }
 
     .seo-article { max-width: 900px; margin: 32px auto 0; padding: 0 15px; text-align: left; }
-    .seo-article h2 { font-size: 1.6rem; color: #ffffff; margin-bottom: 16px; text-align: center; font-weight: 700; }
-    .seo-article h3 { font-size: 1.2rem; color: #e9dba5; margin: 20px 0 10px; font-weight: 600; }
-    .seo-article p, .seo-article li { font-size: 1rem; line-height: 1.8; color: #f4f4f4; margin-bottom: 14px; }
+    .seo-article h2 { font-size: 1.55rem; color: #ffffff; margin-bottom: 16px; text-align: center; font-weight: 700; }
+    .seo-article h3 { font-size: 1.15rem; color: #e9dba5; margin: 16px 0 8px; font-weight: 600; }
+    .seo-article p, .seo-article li { font-size: 1rem; line-height: 1.8; color: #f4f4f4; margin-bottom: 12px; }
     .seo-article ul { padding-left: 22px; }
+    .seo-article a { color: #e9dba5; text-decoration: underline; }
 
-    summary { cursor: pointer; text-decoration: underline; display: flex; justify-content: space-between; align-items: center; width: 100%; list-style: none; padding: 12px 0; }
+    summary { cursor: pointer; text-decoration: underline; display: flex; justify-content: space-between; align-items: center; width: 100%; list-style: none; padding: 14px 0; }
     summary::-webkit-details-marker { display: none; }
     summary::after { content: "→"; font-size: 1.3em; flex-shrink: 0; }
 
-    .site-footer { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; font-size: 0.9rem; color: #e9dba5; }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; margin: 12px 0; }
-    .footer-links a { color: #ffffff; text-decoration: underline; cursor: pointer; }
-    .address-box { margin-top: 18px; font-size: 0.88rem; color: #e9dba5; line-height: 1.5; display: none; }
+    .footer-copy { width: 100%; text-align: center; margin-top: 34px; font-size: 0.9rem; color: #ffffff; }
+    .footer-copy a { color: #ffffff; text-decoration: underline; cursor: pointer; margin-left: 4px; }
+    .address-box { margin-top: 22px; font-size: 0.88rem; color: #e9dba5; line-height: 1.5; text-align: center; display: none; }
 
     .clock-container { display: inline-block; position: relative; width: 34px; height: 34px; margin: 0 4px 0 5px; vertical-align: middle; }
 
@@ -110,16 +105,6 @@
   <div class="stars-bg"></div>
   <div class="container">
 
-    <!-- Unified Header Navigation -->
-    <nav class="top-nav" aria-label="Primary Navigation">
-      <a href="https://iosleepcalculator.com/" onclick="backToInputsView(); return false;">Home</a>
-      <a href="/how-sleep-cycles-work.html">Sleep Cycles</a>
-      <a href="/how-to-find-ideal-bedtime.html">Ideal Bedtime</a>
-      <a href="/how-to-determine-wake-up-time.html">Wake-Up Guide</a>
-      <a href="/sleep-well-tips.html">Sleep Tips</a>
-      <a href="#privacy" onclick="showPrivacyScreen(); return false;">Privacy Policy</a>
-    </nav>
-
     <div class="header">
       <div class="logo-wrapper">
         <span class="logo-icon">🌙</span>
@@ -131,8 +116,8 @@
       </h1>
     </div>
 
-    <!-- AdSense Top Slot Placeholder -->
-    <div class="ads-container" data-ad-slot="top-banner">AdSense Slot (Top Responsive)</div>
+    <!-- AdSense Top Slot (clean reserved space) -->
+    <div class="ads-container" data-ad-slot="top-banner"></div>
 
     <div id="view-input" class="view-panel">
       <h2 class="section-title">What time do you want to wake up?</h2>
@@ -169,7 +154,7 @@
         <div class="sub-group-row"><div class="secondary-slot-card" id="slot-matrix-5">3:15 PM</div><div class="secondary-slot-card" id="slot-matrix-6">4:45 PM</div></div>
       </div>
       <p class="educational-footer-note">If you wake up at one of these times, you'll rise in between 90-minute sleep cycles. A good night's sleep consists of 5-6 complete sleep cycles.</p>
-      <div class="adsense-slot" data-ad-slot="results-mid">AdSense Slot (Results)</div>
+      <div class="adsense-slot" data-ad-slot="results-mid"></div>
       <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Go back</button>
     </div>
 
@@ -193,22 +178,22 @@
       <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Back to Calculator</button>
     </div>
 
-    <!-- AdSense Mid Slot Placeholder -->
-    <div class="adsense-slot" data-ad-slot="article-mid">AdSense Slot (Mid Content)</div>
+    <!-- AdSense Mid Slot (clean reserved space) -->
+    <div class="adsense-slot" data-ad-slot="article-mid"></div>
 
     <section class="seo-article" id="guides-section">
       <h2>How IO Sleep Calculator Works</h2>
       <details>
         <summary><h3>How to Find Your Ideal Bedtime</h3></summary>
-        <p>Human sleep cycles average 90 minutes, plus roughly 15 minutes to fall asleep. Select your wake-up time and tap <strong>Calculate bedtime</strong> to see 5–6 cycle options.</p>
+        <p>Human sleep cycles average 90 minutes, plus roughly 15 minutes to fall asleep. Select your wake-up time and tap <strong>Calculate bedtime</strong> to see 5–6 cycle options. <a href="/how-to-find-ideal-bedtime.html">Read full guide</a></p>
       </details>
       <details>
         <summary><h3>How to Determine Wake-Up Time Right Now</h3></summary>
-        <p>Tap <strong>Calculate wake-up time</strong> to calculate forward from the current time plus a 15-minute drift-off buffer.</p>
+        <p>Tap <strong>Calculate wake-up time</strong> to calculate forward from the current time plus a 15-minute drift-off buffer. <a href="/how-to-determine-wake-up-time.html">Read full guide</a></p>
       </details>
       <details>
         <summary><h3>Understanding How Sleep Cycles Work</h3></summary>
-        <p>Each night moves through N1, N2, N3 (deep sleep), and REM stages. Waking between cycles reduces grogginess (sleep inertia).</p>
+        <p>Each night moves through N1, N2, N3 (deep sleep), and REM stages. Waking between cycles reduces grogginess. <a href="/how-sleep-cycles-work.html">Read full guide</a></p>
       </details>
       <details>
         <summary><h3>5 Simple Ways to Sleep Well</h3></summary>
@@ -219,25 +204,19 @@
           <li>Keep the bedroom cool, dark, and quiet.</li>
           <li>Keep a consistent wake-up anchor.</li>
         </ul>
+        <p><a href="/sleep-well-tips.html">Read full guide</a></p>
       </details>
     </section>
 
-    <!-- Unified Footer -->
-    <footer class="site-footer" id="site-footer">
-      <div>© <strong>IO Sleep Calculator</strong></div>
-      <div class="footer-links">
-        <a href="https://iosleepcalculator.com/" onclick="backToInputsView(); return false;">Home</a>
-        <a href="/how-sleep-cycles-work.html">Sleep Cycles</a>
-        <a href="/how-to-find-ideal-bedtime.html">Ideal Bedtime</a>
-        <a href="/how-to-determine-wake-up-time.html">Wake-Up Guide</a>
-        <a href="/sleep-well-tips.html">Sleep Tips</a>
-        <a href="#privacy" onclick="showPrivacyScreen(); return false;">Terms and Privacy Policy</a>
-      </div>
-      <div class="address-box">
-        IO Calculators<br>
-        M.A. Jinnah Road, Quetta, GPO-87300, Pakistan
-      </div>
-    </footer>
+    <div class="footer-copy" id="site-footer">
+      © <strong>IO Sleep Calculator |</strong>
+      <a onclick="showPrivacyScreen()"><strong>Terms and Privacy Policy</strong></a>
+    </div>
+
+    <div class="address-box">
+      IO Calculators<br>
+      M.A. Jinnah Road, Quetta, GPO-87300, Pakistan
+    </div>
   </div>
 
   <script>
