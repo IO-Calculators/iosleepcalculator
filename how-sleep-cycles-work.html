@@ -1,197 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Understanding How Sleep Cycles Work</title>
-  <meta name="description" content="Learn how 90-minute sleep cycles work across N1, N2, N3, and REM stages, why waking up at the end of a cycle matters, and FAQs.">
-  <link rel="canonical" href="https://iosleepcalculator.com/how-sleep-cycles-work.html">
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: linear-gradient(180deg, #040c24 0%, #081232 100%); color: #ffffff; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 15px; overflow-x: hidden; position: relative; }
-    .stars-bg { position: absolute; top: 0; left: 0; width: 100%; height: 220px; pointer-events: none; background-image: radial-gradient(1px 1px at 25px 30px, #fff, transparent), radial-gradient(1px 1px at 75px 120px, #fff, transparent), radial-gradient(1.5px 1.5px at 140px 60px, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 220px 40px, #fff, transparent), radial-gradient(1.5px 1.5px at 290px 150px, rgba(255,255,255,0.7), transparent), radial-gradient(1px 1px at 320px 90px, #fff, transparent); opacity: 0.55; }
-    .container { width: 100%; max-width: 900px; text-align: center; padding-bottom: 40px; position: relative; z-index: 1; }
-
-    .header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 15px; margin-bottom: 22px; }
-    .header a { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px; }
-    .logo-wrapper { transform: scaleX(-1); display: inline-block; position: relative; }
-    .logo-icon { font-size: 2.1rem; color: #fde047; filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.4)); animation: floatMoonFast 2.2s ease-in-out infinite; display: inline-block; }
-    .sleep-indicator { position: absolute; top: -6px; right: -10px; font-size: 0.65rem; color: rgba(255, 255, 255, 0.85); font-weight: 600; transform: scaleX(-1); animation: sleepFadeStraight 2.5s infinite ease-in-out; pointer-events: none; }
-    @keyframes floatMoonFast { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-7px) rotate(4deg); } 100% { transform: translateY(0px) rotate(0deg); } }
-    @keyframes sleepFadeStraight { 0% { opacity: 0; transform: scaleX(-1) translate(0, 3px) scale(0.7); } 50% { opacity: 1; transform: scaleX(-1) translate(3px, -4px) scale(1.05); } 100% { opacity: 0; transform: scaleX(-1) translate(6px, -11px) scale(0.7); } }
-    .header h1 { font-size: 1.95rem; letter-spacing: -0.4px; display: flex; align-items: center; gap: 6px; }
-    .header h1 .light-text { font-weight: 300; }
-    .header h1 .bold-text { font-weight: 500; }
-    .clock-container { display: inline-block; position: relative; width: 32px; height: 32px; margin: 0 3px; vertical-align: middle; }
-
-    .adsense-slot { width: 100%; min-height: 90px; margin: 16px auto 22px; }
-
-    .article-layout { text-align: left; padding: 0 10px; }
-    .article-layout h1.page-title { font-size: 1.55rem; color: #e9dba5; font-weight: 700; margin: 14px 0 18px; line-height: 1.3; text-align: center; }
-    .article-layout h2 { font-size: 1.25rem; color: #e9dba5; font-weight: 600; margin: 24px 0 12px; }
-    .article-layout h3 { font-size: 1.08rem; color: #e9dba5; font-weight: 600; margin: 18px 0 8px; }
-    .article-layout p { font-size: 0.98rem; color: #ffffff; line-height: 1.75; margin-bottom: 15px; }
-    .article-layout ul { margin: 8px 0 18px 22px; color: #ffffff; line-height: 1.75; }
-    .article-layout li { margin-bottom: 8px; font-size: 0.98rem; }
-    .article-outro { margin-top: 20px; font-weight: 700; color: #ffffff; }
-
-    .btn-back { display: inline-flex; align-items: center; justify-content: center; margin: 24px auto 0; background-color: #e9dba5; color: #040c24; border-radius: 8px; padding: 10px 26px; font-size: 0.98rem; font-weight: 600; text-decoration: none; }
-
-    .footer-copy { width: 100%; text-align: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.92rem; color: #ffffff; }
-    .footer-copy a { color: #ffffff; text-decoration: underline; margin-left: 4px; }
-  </style>
-
-  <script>
-    (function() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 64; canvas.height = 64;
-      const ctx = canvas.getContext('2d');
-
-      function drawClock() {
-        const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const faceColor = isDarkMode ? '#f0f0f0' : '#2c2c2c';
-        const borderColor = isDarkMode ? '#888888' : '#a6a6a6';
-        const handColor = isDarkMode ? '#222222' : '#ffffff';
-
-        const now = new Date();
-        const hrs = now.getHours();
-        const min = now.getMinutes();
-        const sec = now.getSeconds();
-
-        ctx.clearRect(0, 0, 64, 64);
-        ctx.beginPath();
-        ctx.arc(32, 32, 30, 0, 2 * Math.PI);
-        ctx.fillStyle = faceColor; ctx.fill();
-        ctx.strokeStyle = borderColor; ctx.lineWidth = 3; ctx.stroke();
-
-        ctx.fillStyle = isDarkMode ? '#444444' : '#d1d1d1';
-        for (let i = 0; i < 12; i++) {
-          const angle = (i * 30) * Math.PI / 180;
-          const x = 32 + Math.cos(angle) * 24;
-          const y = 32 + Math.sin(angle) * 24;
-          ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 2 * Math.PI); ctx.fill();
-        }
-
-        function drawHand(angle, length, width, color) {
-          const rad = (angle - 90) * Math.PI / 180;
-          ctx.beginPath(); ctx.lineWidth = width; ctx.lineCap = 'round';
-          ctx.strokeStyle = color; ctx.moveTo(32, 32);
-          ctx.lineTo(32 + Math.cos(rad) * length, 32 + Math.sin(rad) * length);
-          ctx.stroke();
-        }
-
-        drawHand((hrs % 12) * 30 + min / 2, 16, 4, handColor);
-        drawHand(min * 6, 23, 3, handColor);
-        drawHand(sec * 6, 26, 1.5, '#ff0000');
-
-        const src = canvas.toDataURL('image/png');
-        const links = document.querySelectorAll("link[rel*='icon']");
-        if (links.length > 0) {
-          links.forEach(el => el.href = src);
-        } else {
-          const link = document.createElement('link');
-          link.rel = 'shortcut icon'; link.href = src;
-          document.head.appendChild(link);
-        }
-      }
-
-      setInterval(drawClock, 1000);
-      drawClock();
-    })();
-  </script>
-</head>
-<body>
-  <div class="stars-bg"></div>
-  <div class="container">
-
-    <div class="header">
-      <a href="https://iosleepcalculator.com/">
-        <div class="logo-wrapper">
-          <span class="logo-icon">🌙</span>
-          <span class="sleep-indicator">💤</span>
-        </div>
-        <h1>
-          <span class="light-text">Sleep</span>
-          <span class="bold-text">Calculat<span class="clock-container"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" stroke="white" stroke-width="7" fill="none"/><g fill="white"><circle cx="50" cy="14" r="3.5"/><circle cx="68" cy="19" r="3.5"/><circle cx="81" cy="32" r="3.5"/><circle cx="86" cy="50" r="3.5"/><circle cx="81" cy="68" r="3.5"/><circle cx="68" cy="81" r="3.5"/><circle cx="50" cy="86" r="3.5"/><circle cx="32" cy="81" r="3.5"/><circle cx="19" cy="68" r="3.5"/><circle cx="14" cy="50" r="3.5"/><circle cx="19" cy="32" r="3.5"/><circle cx="32" cy="19" r="3.5"/></g><line id="hr-hand" x1="50" y1="50" x2="50" y2="28" stroke="white" stroke-width="7" stroke-linecap="round" transform-origin="50 50"/><line id="min-hand" x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5" stroke-linecap="round" transform-origin="50 50"/><line id="sec-hand" x1="50" y1="50" x2="50" y2="15" stroke="#ff3b30" stroke-width="4.5" stroke-linecap="round" transform-origin="50 50"/></svg></span>r</span>
-        </h1>
-      </a>
-    </div>
-
-    <div class="adsense-slot" data-ad-slot="article-top"></div>
-
     <article class="article-layout">
       <h1 class="page-title">Understanding How Sleep Cycles Work</h1>
 
-      <p>A brief guide to the stages your brain navigates each night, and the science behind why waking up at the end of a cycle makes you feel refreshed. A typical night of rest isn't just one long, continuous block; it moves through several distinct sleep cycles. Each cycle lasts approximately 90 minutes and transitions through various levels of intensity[span_7](start_span)[span_7](end_span).</p>
+      <p>A brief guide to the stages your brain navigates each night, and the science behind why waking up at the end of a cycle makes you feel refreshed. A typical night of rest isn't just one long, continuous block; it moves through several distinct sleep cycles. Each cycle lasts approximately 90 minutes and transitions through various levels of intensity.</p>
 
       <h2>The Stages of a Cycle</h2>
-      <p>A typical night consists of four to six distinct cycles. Each cycle lasts roughly 90 minutes and transitions through specific phases[span_8](start_span)[span_8](end_span):</p>
-      <p><strong>1. N1 (Light Drift):</strong> This is the brief transition from being awake to falling asleep. It usually only lasts for a few minutes[span_9](start_span)[span_9](end_span).</p>
-      <p><strong>2. N2 (Light Sleep):</strong> This is where you spend the majority of your night[span_10](start_span)[span_10](end_span).</p>
-      <p><strong>3. N3 (Deep Sleep):</strong> This is the restorative stage that handles physical recovery. It dominates the first half of your night[span_11](start_span)[span_11](end_span).</p>
-      <p><strong>4. REM (Rapid Eye Movement):</strong> This is when the majority of dreaming occurs. These periods become progressively longer as morning approaches[span_12](start_span)[span_12](end_span).</p>
-      <p>While a cycle doesn't always include every stage in the same exact order, this general pattern repeats itself four to six times throughout the night[span_13](start_span)[span_13](end_span).</p>
+      <p>A typical night consists of four to six distinct cycles. Each cycle lasts roughly 90 minutes and transitions through specific phases:</p>
+      <p><strong>1. N1 (Light Drift):</strong> This is the brief transition from being awake to falling asleep. It usually only lasts for a few minutes.</p>
+      <p><strong>2. N2 (Light Sleep):</strong> This is where you spend the majority of your night.</p>
+      <p><strong>3. N3 (Deep Sleep):</strong> This is the restorative stage that handles physical recovery. It dominates the first half of your night.</p>
+      <p><strong>4. REM (Rapid Eye Movement):</strong> This is when the majority of dreaming occurs. These periods become progressively longer as morning approaches.</p>
+      <p>While a cycle doesn't always include every stage in the same exact order, this general pattern repeats itself four to six times throughout the night.</p>
 
       <h2>Why This Matters for Waking Up</h2>
-      <p>Have you ever woken up feeling incredibly groggy or disoriented? That usually happens when you are pulled out of deep sleep. Conversely, waking up near the end of a cycle, when your sleep is naturally lighter, feels much more natural and easier[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span).</p>
-      <p>However, if you wake up near the end of a cycle, when your sleep is naturally lighter, your brain is closer to an alert state, making the process feel much smoother and more natural[span_16](start_span)[span_16](end_span).</p>
-      <p>The <a href="https://iosleepcalculator.com/" style="color:#e9dba5;text-decoration:underline;">IO Calculators</a> tool is designed specifically to suggest wake-up times that align with the natural end of a sleep cycle. That is why our suggestions are broken down into roughly 90-minute increments—to help you wake up during those lighter phases of sleep[span_17](start_span)[span_17](end_span).</p>
+      <p>Have you ever woken up feeling incredibly groggy or disoriented? That usually happens when you are pulled out of deep sleep. Conversely, waking up near the end of a cycle, when your sleep is naturally lighter, feels much more natural and easier.</p>
+      <p>However, if you wake up near the end of a cycle, when your sleep is naturally lighter, your brain is closer to an alert state, making the process feel much smoother and more natural.</p>
+      <p>The <a href="https://iosleepcalculator.com/" style="color:#e9dba5;text-decoration:underline;">IO Calculators</a> tool is designed specifically to suggest wake-up times that align with the natural end of a sleep cycle. That is why our suggestions are broken down into roughly 90-minute increments—to help you wake up during those lighter phases of sleep.</p>
 
       <h2>Key Takeaways</h2>
-      <p>It is important to remember that the exact length of a sleep cycle varies from person to person and can even change night to night based on your activity and health. The 90-minute figure is a helpful average, not a rigid rule. If a specific time suggested by IO Calculators doesn't feel perfect for you, try adjusting to the next recommended slot—either earlier or later—to find your own personal rhythm[span_18](start_span)[span_18](end_span).</p>
+      <p>It is important to remember that the exact length of a sleep cycle varies from person to person and can even change night to night based on your activity and health. The 90-minute figure is a helpful average, not a rigid rule. If a specific time suggested by IO Calculators doesn't feel perfect for you, try adjusting to the next recommended slot—either earlier or later—to find your own personal rhythm.</p>
       <ul>
-        <li>Treat the 90-minute figure as a guide, not a strict rule[span_19](start_span)[span_19](end_span).</li>
-        <li>If an IO Calculators suggestion leaves you feeling tired, simply shift your wake-up time by one cycle (about 90 minutes) earlier or later to find your "sweet spot.[span_20](start_span)"[span_20](end_span)</li>
+        <li>Treat the 90-minute figure as a guide, not a strict rule.</li>
+        <li>If an IO Calculators suggestion leaves you feeling tired, simply shift your wake-up time by one cycle (about 90 minutes) earlier or later to find your "sweet spot."</li>
       </ul>
 
       <h2>Frequently Asked Questions (FAQs)</h2>
       <h3>Can I control my sleep cycles?</h3>
-      <p>You cannot force your brain to finish a cycle faster, but you can improve your sleep hygiene—such as keeping your room cool and dark—to help your brain transition through these stages more efficiently[span_21](start_span)[span_21](end_span).</p>
+      <p>You cannot force your brain to finish a cycle faster, but you can improve your sleep hygiene—such as keeping your room cool and dark—to help your brain transition through these stages more efficiently.</p>
 
       <h3>Is it bad to wake up in the middle of the night?</h3>
-      <p>Not necessarily. Brief awakenings are natural. The problem arises if you can't fall back asleep or if you are forced awake by an alarm during your deepest sleep phase[span_22](start_span)[span_22](end_span).</p>
+      <p>Not necessarily. Brief awakenings are natural. The problem arises if you can't fall back asleep or if you are forced awake by an alarm during your deepest sleep phase.</p>
 
       <h3>How long should I sleep?</h3>
-      <p>Most adults need 7–9 hours. Using IO Calculators to plan your bedtime and wake time allows you to fit in the recommended number of hours while respecting your body's internal cycle structure[span_23](start_span)[span_23](end_span).</p>
+      <p>Most adults need 7–9 hours. Using IO Calculators to plan your bedtime and wake time allows you to fit in the recommended number of hours while respecting your body's internal cycle structure.</p>
 
       <p class="article-outro">IO Sleep Calculator - Your ultimate partner for smarter rest and brighter mornings.</p>
     </article>
-
-    <div class="adsense-slot" data-ad-slot="article-bottom"></div>
-
-    <a href="https://iosleepcalculator.com/" class="btn-back">← Back to Calculator</a>
-
-    <footer class="footer-copy">
-      © <strong>IO Calculators |</strong>
-      <a href="/privacy-policy.html"><strong>Terms and Privacy Policy</strong></a>
-    </footer>
-  </div>
-
-  <script>
-    function updateTabTitle() {
-      const currentTime = new Date().toLocaleTimeString('en-US', { hour12: true });
-      document.title = "Time: " + currentTime;
-    }
-    setInterval(updateTabTitle, 1000);
-    updateTabTitle();
-
-    function runClockEngine() {
-      const now = new Date();
-      const secs = now.getSeconds();
-      const mins = now.getMinutes();
-      const hrs = now.getHours();
-      const secDeg = (secs / 60) * 360;
-      const minDeg = ((mins / 60) * 360) + ((secs / 60) * 6);
-      const hrDeg = ((hrs % 12) / 12 * 360) + ((mins / 60) * 30);
-      document.getElementById('sec-hand').setAttribute('transform', `rotate(${secDeg})`);
-      document.getElementById('min-hand').setAttribute('transform', `rotate(${minDeg})`);
-      document.getElementById('hr-hand').setAttribute('transform', `rotate(${hrDeg})`);
-    }
-    setInterval(runClockEngine, 1000);
-    runClockEngine();
-  </script>
-</body>
-</html>
