@@ -414,12 +414,23 @@
       document.getElementById('scroll-hr').scrollTop = 173 * 38;
       document.getElementById('scroll-min').scrollTop = 930 * 38;
     });
-        if ('scrollRestoration' in history) {
+            if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
+
+    function closeAllGuides() {
+      document.querySelectorAll('details[open]').forEach(function (el) {
+        el.removeAttribute('open');
+        el.open = false;
+      });
+    }
+
     window.addEventListener('pageshow', function () {
+      closeAllGuides();
       window.scrollTo(0, 0);
+      setTimeout(closeAllGuides, 50);
     });
+
 
   </script>
 </body>
