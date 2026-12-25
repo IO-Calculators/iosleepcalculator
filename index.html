@@ -1,26 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:title" content="IO Sleep Calculator" />
-  <meta property="og:description" content="Find out the exact bedtime or wake-up time to feel refreshed." />
-  <meta property="og:url" content="https://iosleepcalculator.com" />
-  <meta property="og:type" content="website" />
-  <meta name="description" content="Want to wake up in a good shape? Find out the perfect bedtime or wake up time to rise feeling refreshed and energized." />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>IO Calculators - Sleep Calculator</title>
+  <title>IO Sleep Calculator</title>
+  <meta name="description" content="Find the exact bedtime or wake-up time based on 90-minute sleep cycles so you wake up refreshed and energized.">
+  <link rel="canonical" href="https://iosleepcalculator.com/">
+
+  <meta property="og:title" content="IO Sleep Calculator">
+  <meta property="og:description" content="Find out the exact bedtime or wake-up time to feel refreshed.">
+  <meta property="og:url" content="https://iosleepcalculator.com/">
+  <meta property="og:type" content="website">
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    #navbar-iframe, .navbar, .b-navbar, #b-navbar-wrapper { display: none !important; visibility: hidden !important; height: 0 !important; opacity: 0 !important; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: linear-gradient(180deg, #040c24 0%, #081232 100%); color: #ffffff; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 15px; overflow-x: hidden; position: relative; }
     .stars-bg { position: absolute; top: 0; left: 0; width: 100%; height: 220px; pointer-events: none; background-image: radial-gradient(1px 1px at 25px 30px, #fff, transparent), radial-gradient(1px 1px at 75px 120px, #fff, transparent), radial-gradient(1.5px 1.5px at 140px 60px, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 220px 40px, #fff, transparent), radial-gradient(1.5px 1.5px at 290px 150px, rgba(255,255,255,0.7), transparent), radial-gradient(1px 1px at 320px 90px, #fff, transparent); opacity: 0.55; }
-    .container { width: 100%; max-width: 1280px; text-align: center; padding-bottom: 30px; position: relative; z-index: 1; }
-    .header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 15px; margin-bottom: 25px; position: relative; }
+    .container { width: 100%; max-width: 1280px; text-align: center; padding-bottom: 40px; position: relative; z-index: 1; }
+
+    /* Unified Top Nav */
+    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; margin-bottom: 18px; padding: 10px 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; font-size: 0.85rem; }
+    .top-nav a { color: #e9dba5; text-decoration: none; font-weight: 500; }
+    .top-nav a:hover { text-decoration: underline; }
+
+    .header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; margin-bottom: 22px; position: relative; }
     .logo-wrapper { transform: scaleX(-1); display: inline-block; position: relative; }
     .logo-icon { font-size: 2.1rem; color: #fde047; filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.4)); animation: floatMoonFast 2.2s ease-in-out infinite; display: inline-block; }
-    .💤-indicator { position: absolute; top: -6px; right: -10px; font-size: 0.65rem; color: rgba(255, 255, 255, 0.85); font-weight: 600; transform: scaleX(-1); animation: sleepFadeStraight 2.5s infinite ease-in-out; letter-spacing: 0.5px; pointer-events: none; }
+    .sleep-indicator { position: absolute; top: -6px; right: -10px; font-size: 0.65rem; color: rgba(255, 255, 255, 0.85); font-weight: 600; transform: scaleX(-1); animation: sleepFadeStraight 2.5s infinite ease-in-out; letter-spacing: 0.5px; pointer-events: none; }
     @keyframes floatMoonFast { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-7px) rotate(4deg); } 100% { transform: translateY(0px) rotate(0deg); } }
     @keyframes sleepFadeStraight { 0% { opacity: 0; transform: scaleX(-1) translate(0, 3px) scale(0.7); } 50% { opacity: 1; transform: scaleX(-1) translate(3px, -4px) scale(1.05); } 100% { opacity: 0; transform: scaleX(-1) translate(6px, -11px) scale(0.7); } }
     .header h1 { font-size: 1.95rem; letter-spacing: -0.4px; display: flex; align-items: center; gap: 6px; position: relative; }
@@ -28,437 +36,354 @@
     .header h1 .bold-text { font-weight: 500; position: relative; }
     .header h1 .bold-text::after { content: "💤"; position: absolute; right: -10px; top: -8px; font-size: 0.68rem; animation: starTwinklePulse 1.8s infinite ease-in-out; pointer-events: none; }
     @keyframes starTwinklePulse { 0% { transform: scale(0.8) rotate(0deg); opacity: 0.6; } 50% { transform: scale(1.2) rotate(15deg); opacity: 1; } 100% { transform: scale(0.8) rotate(0deg); opacity: 0.6; } }
-    .ads-container { width: 100%; background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(255, 255, 255, 0.1); border-radius: 8px; min-height: 140px; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.15); font-size: 0.8rem; }
-    .section-title { font-size: 1.25rem; font-weight: 400; margin-bottom: 20px; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* AdSense-ready reserved slots (no Adsterra scripts) */
+    .ads-container, .adsense-slot { width: 100%; background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(223, 199, 132, 0.22); border-radius: 8px; min-height: 90px; margin: 18px auto 24px; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.35); font-size: 0.78rem; }
+
+    .section-title { font-size: 1.25rem; font-weight: 400; margin-bottom: 20px; color: #ffffff; }
     .picker-outer-card { border: 1px solid rgba(223, 199, 132, 0.62); border-radius: 14px; background: #050c21; padding: 0 10px; width: 86%; margin: 0 auto 25px auto; position: relative; }
     .wheel-picker-frame { display: flex; justify-content: center; align-items: center; height: 140px; position: relative; overflow: hidden; mask-image: linear-gradient(to bottom, transparent 0%, white 32%, white 68%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, white 32%, white 68%, transparent 100%); }
     .selection-indicator-bar { position: absolute; left: 0; right: 0; top: 51px; height: 38px; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); pointer-events: none; z-index: 5; }
     .picker-column-scroller { flex: 1; height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; z-index: 2; -webkit-overflow-scrolling: touch; }
     .picker-column-scroller::-webkit-scrollbar { display: none; }
     .picker-column-scroller ul { list-style: none; padding: 51px 0; }
-    .picker-column-scroller li { height: 38px; line-height: 38px; font-size: 1.05rem; font-weight: 400; color: rgba(255, 255, 255, 0.22); scroll-snap-align: center; scroll-snap-stop: normal; cursor: pointer; text-align: center; transition: color 0.1s ease, font-weight 0.1s ease; }
+    .picker-column-scroller li { height: 38px; line-height: 38px; font-size: 1.05rem; font-weight: 400; color: rgba(255, 255, 255, 0.22); scroll-snap-align: center; cursor: pointer; text-align: center; }
     .picker-column-scroller li.selected { color: #ffffff !important; font-size: 1.22rem !important; font-weight: 600 !important; }
-    .btn-action-primary { width: 70%; margin: 0 auto; background-color: #e9dba5; color: #040c24; border: none; border-radius: 8px; padding: 8px 12px; font-size: 1.02rem; font-weight: 400; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+    .btn-action-primary, .btn-action-secondary { width: 70%; margin: 0 auto; background-color: #e9dba5; color: #040c24; border: none; border-radius: 8px; padding: 10px 14px; font-size: 1.02rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .secondary-trigger-panel { margin-top: 25px; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 20px; }
-    .secondary-trigger-panel h3 { font-size: 1.2rem; color: #ffffff !important; font-weight: 400; margin-bottom: 14px; }
-    .btn-action-secondary { width: 70%; margin: 0 auto; background-color: #e9dba5; color: #040c24; border: none; border-radius: 8px; padding: 8px 12px; font-size: 1.02rem; font-weight: 400; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .secondary-trigger-panel h3 { font-size: 1.2rem; color: #ffffff; font-weight: 400; margin-bottom: 14px; }
     .btn-icon-svg { width: 15px; height: 15px; }
 
     .view-panel { display: none; }
     #view-input { display: block; }
 
-    .result-heading { color: #e9dba5 !important; font-size: 1.68rem; font-weight: 600; margin-top: 5px; margin-bottom: 12px; }
-    .result-caption { font-size: 0.94rem; line-height: 1.55; color: #ffffff !important; margin-bottom: 24px; padding: 0 10px; }
+    .result-heading { color: #e9dba5; font-size: 1.68rem; font-weight: 600; margin-top: 5px; margin-bottom: 12px; }
+    .result-caption { font-size: 0.94rem; line-height: 1.55; color: #ffffff; margin-bottom: 24px; padding: 0 10px; }
     .grid-matrix-suggested { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; padding: 0 14px; }
-    .matrix-slot-card { background: #0f193e; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; height: 48px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 0 6px; }
-    .matrix-slot-card.primary-highlight { border-color: rgba(255, 255, 255, 0.06); background: #0d1a44; }
-    .matrix-slot-card .time-text-wrapper { font-size: 1.05rem; font-weight: 600; color: #ffffff !important; white-space: nowrap; display: inline-block; }
-    .badge-pill-style { font-size: 0.65rem; color: #dfc784 !important; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
+    .matrix-slot-card { background: #0f193e; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 6px; }
+    .time-text-wrapper { font-size: 1.05rem; font-weight: 600; color: #ffffff; white-space: nowrap; }
+    .badge-pill-style { font-size: 0.65rem; color: #dfc784; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
     .grid-matrix-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; padding: 0 14px; }
     .sub-group-row { display: flex; gap: 8px; justify-content: space-between; width: 100%; }
-    .secondary-slot-card { background: #0f193e; border-radius: 6px; height: 38px; line-height: 38px; flex: 1; font-size: 0.82rem; font-weight: 600; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.04); text-align: center; white-space: nowrap; }
-    .educational-footer-note { font-size: 0.94rem; color: #ffffff !important; line-height: 1.6; margin-bottom: 30px; text-align: center; padding: 0 14px; font-weight: 400; }
-    .policy-static-layout { text-align: left; padding: 0 8px; }
-    .policy-static-layout h2 { font-size: 1.55rem; color: #e9dba5; font-weight: 600; margin-bottom: 20px; text-align: center; }
-    .policy-static-layout p { font-size: 0.94rem; color: #ffffff; line-height: 1.6; margin-bottom: 18px; }
-    .policy-static-layout h3 { font-size: 1.2rem; color: #ffffff; font-weight: 500; margin: 25px 0 14px 0; }
-    .policy-static-layout ul { list-style: none; padding: 0; margin-bottom: 20px; }
-    .policy-static-layout li { font-size: 0.94rem; color: #ffffff; line-height: 1.6; margin-bottom: 14px; padding-left: 5px; }
-    .policy-static-layout a.google-external-lnk { color: #ffffff !important; text-decoration: underline !important; font-weight: 500; cursor: pointer; }
-    #view-privacy .btn-action-primary { display: none !important; }
+    .secondary-slot-card { background: #0f193e; border-radius: 6px; height: 38px; line-height: 38px; flex: 1; font-size: 0.82rem; font-weight: 600; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.04); text-align: center; white-space: nowrap; }
+    .educational-footer-note { font-size: 0.94rem; color: #ffffff; line-height: 1.6; margin-bottom: 30px; text-align: center; padding: 0 14px; }
 
-    .site-footer-branding { margin-top: 40px; font-size: 0.75rem; color: #ffffff !important; letter-spacing: 0.3px; }
-    .site-footer-branding a { color: #ffffff !important; text-decoration: underline; font-weight: 500; margin-left: 4px; cursor: pointer; }
-    .footer-copy { width: 100%; text-align: center; margin-top: 25px; font-size: 0.9rem; }
-    .footer-copy a { color: #fff; text-decoration: underline; cursor: pointer; }
-    .address-box { margin-top: 30px; font-size: 0.9rem; color: #e9dba5; line-height: 1.4; text-align: center; display: none; }
+    .policy-static-layout { text-align: left; padding: 0 12px; max-width: 900px; margin: 0 auto 30px; }
+    .policy-static-layout h2 { font-size: 1.5rem; color: #e9dba5; font-weight: 600; margin: 22px 0 12px; text-align: center; }
+    .policy-static-layout p, .policy-static-layout li { font-size: 0.95rem; color: #f4f4f4; line-height: 1.65; margin-bottom: 12px; }
+    .policy-static-layout ul { list-style: none; padding: 0; }
+    .policy-static-layout a { color: #e9dba5; text-decoration: underline; }
+
+    .seo-article { max-width: 900px; margin: 32px auto 0; padding: 0 15px; text-align: left; }
+    .seo-article h2 { font-size: 1.6rem; color: #ffffff; margin-bottom: 16px; text-align: center; font-weight: 700; }
+    .seo-article h3 { font-size: 1.2rem; color: #e9dba5; margin: 20px 0 10px; font-weight: 600; }
+    .seo-article p, .seo-article li { font-size: 1rem; line-height: 1.8; color: #f4f4f4; margin-bottom: 14px; }
+    .seo-article ul { padding-left: 22px; }
+
+    summary { cursor: pointer; text-decoration: underline; display: flex; justify-content: space-between; align-items: center; width: 100%; list-style: none; padding: 12px 0; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "→"; font-size: 1.3em; flex-shrink: 0; }
+
+    .site-footer { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; font-size: 0.9rem; color: #e9dba5; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; margin: 12px 0; }
+    .footer-links a { color: #ffffff; text-decoration: underline; cursor: pointer; }
+    .address-box { margin-top: 18px; font-size: 0.88rem; color: #e9dba5; line-height: 1.5; display: none; }
+
+    .clock-container { display: inline-block; position: relative; width: 34px; height: 34px; margin: 0 4px 0 5px; vertical-align: middle; }
 
     @media (min-width: 768px) {
-      .container { max-width: 1100px !important; width: 95% !important; margin: 0 auto !important; }
+      .container { max-width: 1100px; width: 95%; }
       .picker-outer-card { max-width: 500px; width: 100%; }
       .btn-action-primary, .btn-action-secondary { max-width: 420px; width: 100%; }
-      .grid-matrix-suggested, .grid-matrix-secondary { max-width: 900px; margin-left: auto; margin-right: auto; }
-      .section-title, .result-caption, .educational-footer-note { max-width: 900px; margin-left: auto; margin-right: auto; }
-      .policy-static-layout { max-width: 900px; margin: 0 auto; }
-      .ads-container { max-width: 900px; margin-left: auto; margin-right: auto; }
+      .grid-matrix-suggested, .grid-matrix-secondary, .ads-container, .adsense-slot { max-width: 900px; }
     }
-    @media (min-width: 1200px) {
-      .container { max-width: 1280px !important; }
-      .header h1 { font-size: 2.4rem; }
-      .section-title { font-size: 1.6rem; }
-      .grid-matrix-suggested, .grid-matrix-secondary { gap: 18px; }
-    }
-
-    .seo-article { max-width: 900px; margin: 40px auto 0; padding: 0 15px; text-align: left; }
-    .seo-article h2 { font-size: 2rem; color: #ffffff; margin-bottom: 20px; text-align: center; font-weight: 700; }
-    .seo-article h3 { font-size: 1.45rem; color: #e9dba5; margin: 28px 0 15px; font-weight: 600; }
-    .seo-article p { font-size: 1.1rem; line-height: 1.9; color: #f4f4f4; margin-bottom: 20px; }
-    .seo-article ul { padding-left: 25px; margin-bottom: 20px; }
-    .seo-article li { font-size: 1.1rem; line-height: 1.9; margin-bottom: 10px; }
-
-    .clock-container { display: inline-block; position: relative; width: 34px; height: 34px; margin-left: 5px; margin-right: 4px; vertical-align: middle; }
-
-    summary { cursor: pointer !important; text-decoration: underline !important; display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; list-style: none !important; padding: 10px 0 !important; }
-    summary::-webkit-details-marker { display: none !important; }
-    summary h3 { margin: 0 !important; font-size: clamp(16px, 4vw, 24px) !important; line-height: 1.3 !important; display: inline-block !important; width: 85% !important; }
-    summary::after { content: "→" !important; font-size: clamp(1.2em, 5vw, 1.8em) !important; flex-shrink: 0 !important; }
   </style>
 
   <script>
     if (window.location.hash === '#privacy') {
-      document.write('<style>#view-input{display:none!important}#view-privacy{display:block!important}.ads-container{display:none!important}#site-footer{display:none!important}.address-box{display:block!important}</style>');
+      document.write('<style>#view-input{display:none!important}#view-privacy{display:block!important}.address-box{display:block!important}</style>');
     }
-  </script>
-  <script>
-    (function() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 64; canvas.height = 64;
-      const ctx = canvas.getContext('2d');
-      let timeOffset = 0;
-
-      async function syncTime() {
-        try {
-          const response = await fetch('https://worldtimeapi.org/api/ip');
-          const data = await response.json();
-          timeOffset = new Date(data.datetime).getTime() - Date.now();
-        } catch (e) {}
-      }
-      syncTime();
-
-      function drawClock() {
-        const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const faceColor = isDarkMode ? '#f0f0f0' : '#2c2c2c';
-        const borderColor = isDarkMode ? '#888888' : '#a6a6a6';
-        const handColor = isDarkMode ? '#222222' : '#ffffff';
-        const now = new Date(Date.now() + timeOffset);
-        const hrs = now.getHours(), min = now.getMinutes(), sec = now.getSeconds();
-        ctx.clearRect(0, 0, 64, 64);
-        ctx.beginPath(); ctx.arc(32, 32, 30, 0, 2 * Math.PI);
-        ctx.fillStyle = faceColor; ctx.fill();
-        ctx.strokeStyle = borderColor; ctx.lineWidth = 3; ctx.stroke();
-        ctx.fillStyle = isDarkMode ? '#444444' : '#d1d1d1';
-        for (let i = 0; i < 12; i++) {
-          const angle = (i * 30) * Math.PI / 180;
-          ctx.beginPath(); ctx.arc(32 + Math.cos(angle) * 24, 32 + Math.sin(angle) * 24, 2.2, 0, 2 * Math.PI); ctx.fill();
-        }
-        function drawHand(angle, length, width, color) {
-          const rad = (angle - 90) * Math.PI / 180;
-          ctx.beginPath(); ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.strokeStyle = color;
-          ctx.moveTo(32, 32); ctx.lineTo(32 + Math.cos(rad) * length, 32 + Math.sin(rad) * length); ctx.stroke();
-        }
-        drawHand((hrs % 12) * 30 + min / 2, 16, 4, handColor);
-        drawHand(min * 6, 23, 3, handColor);
-        drawHand(sec * 6, 26, 1.5, '#ff0000');
-        ctx.beginPath(); ctx.arc(32, 32, 2.5, 0, 2 * Math.PI); ctx.fillStyle = borderColor; ctx.fill();
-        const src = canvas.toDataURL('image/png');
-        const links = document.querySelectorAll("link[rel*='icon']");
-        if (links.length > 0) links.forEach(el => el.href = src);
-        else { const l = document.createElement('link'); l.rel = 'shortcut icon'; l.href = src; document.head.appendChild(l); }
-      }
-      setInterval(drawClock, 1000);
-      drawClock();
-    })();
   </script>
 </head>
 <body>
-<div class="stars-bg"></div>
-<div class="container">
-  <div class="header">
-    <div class="logo-wrapper">
-      <span class="logo-icon">🌙</span>
-      <span class="💤-indicator">💤</span>
+  <div class="stars-bg"></div>
+  <div class="container">
+
+    <!-- Unified Header Navigation -->
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="https://iosleepcalculator.com/" onclick="backToInputsView(); return false;">Home</a>
+      <a href="/how-sleep-cycles-work.html">Sleep Cycles</a>
+      <a href="/how-to-find-ideal-bedtime.html">Ideal Bedtime</a>
+      <a href="/how-to-determine-wake-up-time.html">Wake-Up Guide</a>
+      <a href="/sleep-well-tips.html">Sleep Tips</a>
+      <a href="#privacy" onclick="showPrivacyScreen(); return false;">Privacy Policy</a>
+    </nav>
+
+    <div class="header">
+      <div class="logo-wrapper">
+        <span class="logo-icon">🌙</span>
+        <span class="sleep-indicator">💤</span>
+      </div>
+      <h1>
+        <span class="light-text">Sleep</span>
+        <span class="bold-text">Calculat<span class="clock-container"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" stroke="white" stroke-width="7" fill="none"/><g fill="white"><circle cx="50" cy="14" r="3.5"/><circle cx="68" cy="19" r="3.5"/><circle cx="81" cy="32" r="3.5"/><circle cx="86" cy="50" r="3.5"/><circle cx="81" cy="68" r="3.5"/><circle cx="68" cy="81" r="3.5"/><circle cx="50" cy="86" r="3.5"/><circle cx="32" cy="81" r="3.5"/><circle cx="19" cy="68" r="3.5"/><circle cx="14" cy="50" r="3.5"/><circle cx="19" cy="32" r="3.5"/><circle cx="32" cy="19" r="3.5"/></g><line id="hr-hand" x1="50" y1="50" x2="50" y2="28" stroke="white" stroke-width="7" stroke-linecap="round" transform-origin="50 50"/><line id="min-hand" x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5" stroke-linecap="round" transform-origin="50 50"/><line id="sec-hand" x1="50" y1="50" x2="50" y2="15" stroke="#ff3b30" stroke-width="4.5" stroke-linecap="round" transform-origin="50 50"/></svg></span>r</span>
+      </h1>
     </div>
-    <h1><span class="light-text">Sleep</span><span class="bold-text">Calculat<div class="clock-container"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" stroke="white" stroke-width="7" fill="none" /><g fill="white"><circle cx="50" cy="14" r="3.5" /><circle cx="68" cy="19" r="3.5" /><circle cx="81" cy="32" r="3.5" /><circle cx="86" cy="50" r="3.5" /><circle cx="81" cy="68" r="3.5" /><circle cx="68" cy="81" r="3.5" /><circle cx="50" cy="86" r="3.5" /><circle cx="32" cy="81" r="3.5" /><circle cx="19" cy="68" r="3.5" /><circle cx="14" cy="50" r="3.5" /><circle cx="19" cy="32" r="3.5" /><circle cx="32" cy="19" r="3.5" /></g><line id="hr-hand" x1="50" y1="50" x2="50" y2="28" stroke="white" stroke-width="7" stroke-linecap="round" transform-origin="50 50" /><line id="min-hand" x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5" stroke-linecap="round" transform-origin="50 50" /><line id="sec-hand" x1="50" y1="50" x2="50" y2="15" stroke="#ff3b30" stroke-width="4.5" stroke-linecap="round" transform-origin="50 50" /></svg></div>r</span></h1>
+
+    <!-- AdSense Top Slot Placeholder -->
+    <div class="ads-container" data-ad-slot="top-banner">AdSense Slot (Top Responsive)</div>
+
+    <div id="view-input" class="view-panel">
+      <h2 class="section-title">What time do you want to wake up?</h2>
+      <div class="picker-outer-card">
+        <div class="selection-indicator-bar"></div>
+        <div class="wheel-picker-frame">
+          <div class="picker-column-scroller" id="scroll-hr"><ul id="hours-list"></ul></div>
+          <div class="picker-column-scroller" id="scroll-min"><ul id="minutes-list"></ul></div>
+          <div class="picker-column-scroller" id="scroll-ampm"><ul><li class="selected">AM</li><li>PM</li></ul></div>
+        </div>
+      </div>
+      <button class="btn-action-primary" onclick="processCalculations('bedtime')">
+        Calculate bedtime
+        <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#040c24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      </button>
+      <div class="secondary-trigger-panel">
+        <h3>If you want to go to bed now...</h3>
+        <button class="btn-action-secondary" onclick="processCalculations('wakeup')">
+          Calculate wake-up time
+          <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#040c24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="view-results" class="view-panel">
+      <h2 class="result-heading" id="lbl-title">Bedtime</h2>
+      <p class="result-caption" id="lbl-desc">The average human takes 15 minutes to fall asleep.<br>To wake up refreshed, you need to go to sleep at one of the following times:</p>
+      <div class="grid-matrix-suggested">
+        <div class="matrix-slot-card primary-highlight"><span class="time-text-wrapper" id="slot-matrix-1">9:15 AM</span><span class="badge-pill-style">SUGGESTED</span></div>
+        <div class="matrix-slot-card primary-highlight"><span class="time-text-wrapper" id="slot-matrix-2">10:45 AM</span><span class="badge-pill-style">SUGGESTED</span></div>
+      </div>
+      <div class="grid-matrix-secondary">
+        <div class="sub-group-row"><div class="secondary-slot-card" id="slot-matrix-3">12:15 PM</div><div class="secondary-slot-card" id="slot-matrix-4">1:45 PM</div></div>
+        <div class="sub-group-row"><div class="secondary-slot-card" id="slot-matrix-5">3:15 PM</div><div class="secondary-slot-card" id="slot-matrix-6">4:45 PM</div></div>
+      </div>
+      <p class="educational-footer-note">If you wake up at one of these times, you'll rise in between 90-minute sleep cycles. A good night's sleep consists of 5-6 complete sleep cycles.</p>
+      <div class="adsense-slot" data-ad-slot="results-mid">AdSense Slot (Results)</div>
+      <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Go back</button>
+    </div>
+
+    <div id="view-privacy" class="view-panel">
+      <div class="policy-static-layout">
+        <h2>Terms and Privacy Policy</h2>
+        <p>This agreement describes the conditions under which IO Sleep Calculator (iosleepcalculator.com) provides its free sleep cycle tools.</p>
+        <h2>Terms</h2>
+        <ul>
+          <li>1. Use of IO Sleep Calculator is at your own risk.</li>
+          <li>2. Do not misuse or attempt to disrupt the service.</li>
+          <li>3. We may update features, guides, or terms as needed.</li>
+        </ul>
+        <h2>Privacy &amp; Cookies</h2>
+        <ul>
+          <li>4. Google and advertising partners may use cookies for measurement and ad personalization after AdSense activation. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Learn how Google uses data</a>.</li>
+        </ul>
+        <h2>Disclaimer &amp; Contact</h2>
+        <p>Calculations are educational estimates based on average 90-minute sleep cycles and are not medical advice. Contact: <a href="mailto:iocalculators@gmail.com">iocalculators@gmail.com</a></p>
+      </div>
+      <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Back to Calculator</button>
+    </div>
+
+    <!-- AdSense Mid Slot Placeholder -->
+    <div class="adsense-slot" data-ad-slot="article-mid">AdSense Slot (Mid Content)</div>
+
+    <section class="seo-article" id="guides-section">
+      <h2>How IO Sleep Calculator Works</h2>
+      <details>
+        <summary><h3>How to Find Your Ideal Bedtime</h3></summary>
+        <p>Human sleep cycles average 90 minutes, plus roughly 15 minutes to fall asleep. Select your wake-up time and tap <strong>Calculate bedtime</strong> to see 5–6 cycle options.</p>
+      </details>
+      <details>
+        <summary><h3>How to Determine Wake-Up Time Right Now</h3></summary>
+        <p>Tap <strong>Calculate wake-up time</strong> to calculate forward from the current time plus a 15-minute drift-off buffer.</p>
+      </details>
+      <details>
+        <summary><h3>Understanding How Sleep Cycles Work</h3></summary>
+        <p>Each night moves through N1, N2, N3 (deep sleep), and REM stages. Waking between cycles reduces grogginess (sleep inertia).</p>
+      </details>
+      <details>
+        <summary><h3>5 Simple Ways to Sleep Well</h3></summary>
+        <ul>
+          <li>Avoid forcing sleep; reset in dim light if awake past 20 minutes.</li>
+          <li>Dim screens an hour before bed.</li>
+          <li>Limit late caffeine and alcohol.</li>
+          <li>Keep the bedroom cool, dark, and quiet.</li>
+          <li>Keep a consistent wake-up anchor.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Unified Footer -->
+    <footer class="site-footer" id="site-footer">
+      <div>© <strong>IO Sleep Calculator</strong></div>
+      <div class="footer-links">
+        <a href="https://iosleepcalculator.com/" onclick="backToInputsView(); return false;">Home</a>
+        <a href="/how-sleep-cycles-work.html">Sleep Cycles</a>
+        <a href="/how-to-find-ideal-bedtime.html">Ideal Bedtime</a>
+        <a href="/how-to-determine-wake-up-time.html">Wake-Up Guide</a>
+        <a href="/sleep-well-tips.html">Sleep Tips</a>
+        <a href="#privacy" onclick="showPrivacyScreen(); return false;">Terms and Privacy Policy</a>
+      </div>
+      <div class="address-box">
+        IO Calculators<br>
+        M.A. Jinnah Road, Quetta, GPO-87300, Pakistan
+      </div>
+    </footer>
   </div>
 
   <script>
-    atOptions = { 'key': 'a45af577cf580c944b4bc7f4447a7d2a', 'format': 'iframe', 'height': 250, 'width': 300, 'params': {} };
-  </script>
-  <script src="https://www.highrevenueformat.com/a45af577cf580c944b4bc7f4447a7d2a/invoke.js"></script>
+    function runClockEngine() {
+      const now = new Date();
+      const secs = now.getSeconds();
+      const mins = now.getMinutes();
+      const hrs = now.getHours();
+      const secDeg = (secs / 60) * 360;
+      const minDeg = ((mins / 60) * 360) + ((secs / 60) * 6);
+      const hrDeg = ((hrs % 12) / 12 * 360) + ((mins / 60) * 30);
+      document.getElementById('sec-hand').setAttribute('transform', `rotate(${secDeg})`);
+      document.getElementById('min-hand').setAttribute('transform', `rotate(${minDeg})`);
+      document.getElementById('hr-hand').setAttribute('transform', `rotate(${hrDeg})`);
+    }
+    setInterval(runClockEngine, 1000);
+    runClockEngine();
 
-  <div id="view-input" class="view-panel">
-    <h2 class="section-title">What time do you want to wake up?</h2>
-    <div class="picker-outer-card">
-      <div class="selection-indicator-bar"></div>
-      <div class="wheel-picker-frame">
-        <div class="picker-column-scroller" id="scroll-hr"><ul id="hours-list"></ul></div>
-        <div class="picker-column-scroller" id="scroll-min"><ul id="minutes-list"></ul></div>
-        <div class="picker-column-scroller" id="scroll-ampm"><ul><li class="selected">AM</li><li>PM</li></ul></div>
-      </div>
-    </div>
-    <button class="btn-action-primary" onclick="processCalculations('bedtime')">
-      Calculate bedtime
-      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#040c24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-    </button>
-    <div class="secondary-trigger-panel">
-      <h3>If you want to go to bed now...</h3>
-      <button class="btn-action-secondary" onclick="processCalculations('wakeup')">
-        Calculate wake-up time
-        <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#040c24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-      </button>
-    </div>
-  </div>
-
-  <div id="view-results" class="view-panel">
-    <h2 class="result-heading" id="lbl-title">Bedtime</h2>
-    <p class="result-caption" id="lbl-desc">The average human takes 15 minutes to fall asleep.<br>To wake up refreshed, you need to go to sleep at one of the following times:</p>
-    <div class="grid-matrix-suggested">
-      <div class="matrix-slot-card primary-highlight"><span class="time-text-wrapper" id="slot-matrix-1">9:15 AM</span><span class="badge-pill-style">SUGGESTED</span></div>
-      <div class="matrix-slot-card primary-highlight"><span class="time-text-wrapper" id="slot-matrix-2">10:45 AM</span><span class="badge-pill-style">SUGGESTED</span></div>
-    </div>
-    <div class="grid-matrix-secondary">
-      <div class="sub-group-row"><div class="secondary-slot-card" id="slot-matrix-3">12:15 PM</div><div class="secondary-slot-card" id="slot-matrix-4">1:45 PM</div></div>
-      <div class="sub-group-row"><div class="secondary-slot-card" id="slot-matrix-5">3:15 PM</div><div class="secondary-slot-card" id="slot-matrix-6">4:45 PM</div></div>
-    </div>
-    <p class="educational-footer-note">If you wake up at one of these times, you'll rise in between 90-minute sleep cycles. A good night's sleep consists of 5-6 complete sleep cycles.</p>
-    <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Go back <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"></path></svg></button>
-  </div>
-
-  <div style="text-align: center; margin-top: 25px; margin-bottom: 25px; color: #ffffff; font-size: 18px; opacity: 1;">
-    <h3><strong>Share this</strong></h3>
-  </div>
-  <div style="display: flex; gap: 15px; justify-content: center; align-items: center; margin-bottom: 25px;">
-    <a href="https://www.facebook.com/sharer/sharer.php?u=https://iosleepcalculator.com" target="_blank" style="width: 50px; height: 50px; background-color: #e8d085; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="black"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-    <a href="https://twitter.com/intent/tweet?url=https://iosleepcalculator.com" target="_blank" style="width: 50px; height: 50px; background-color: #e8d085; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="black"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
-    <a href="https://wa.me/?text=Check%20this%20out:%20https://iosleepcalculator.com" target="_blank" style="width: 50px; height: 50px; background-color: #e8d085; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="30" height="30" viewBox="0 0 448 512" fill="black"><path d="M380.9 97.1C339 55.1 283.2 32.3 223.9 32.3c-134.4 0-243.6 109.3-243.6 243.6 0 41.3 10.7 81.6 31.1 117.2L0 512l104.9-27.5c34.8 19 74.1 29 119.1 29 134.4 0 243.6-109.3 243.6-243.6 0-59.3-22.8-115.1-64.7-157zm-157 377.1c-38.1 0-75.2-10.2-107.6-29.5l-7.7-4.5-80.1 21 21.4-78.1-5-8.2c-21.2-34.9-32.4-75.4-32.4-116.8 0-123.6 100.6-224.2 224.2-224.2 59.9 0 116.2 23.3 158.5 65.6 42.3 42.3 65.6 98.7 65.6 158.5 0 123.6-100.6 224.2-224.2 224.2zm125.6-168.1c-6.9-3.4-40.8-20.1-47.1-22.4-6.3-2.3-10.9-3.4-15.5 3.4-4.6 6.8-17.7 22.4-21.7 27-4 4.6-8 5.2-14.9 1.7-6.9-3.4-29.2-10.8-55.5-34.3-20.5-18.2-34.3-40.7-38.3-47.5-4-6.8-.4-10.5 3-13.9 3.1-3.1 6.9-8.1 10.3-12.1 3.4-4 4.6-6.8 6.9-11.4 2.3-4.6 1.1-8.5-.6-12-1.7-3.4-15.5-37.4-21.3-51.2-5.6-13.3-11.3-11.5-15.5-11.7-4-.2-8.5-.2-13-.2-4.6 0-12 1.7-18.3 8.5-6.3 6.8-24 23.4-24 57.1 0 33.7 24.5 66.2 28 70.8 3.4 4.6 47.7 73.1 115.5 102.5 16.1 6.9 28.7 11.1 38.6 14.2 16.2 5.2 31 4.5 42.7 2.7 13.1-2 40.8-16.7 46.5-32.8 5.7-16.1 5.7-29.9 4-32.8-1.7-2.9-6.3-4.6-13.1-8z"/></svg></a>
-  </div>
-
-  <div id="view-privacy" class="view-panel">
-    <div class="policy-static-layout">
-      <h2>Terms and Privacy Policy</h2>
-      <p>This agreement describes the conditions and rules under which ioCalculators.com ("our company", "we") offers you its services at <span style="font-weight:500;"> ioCalculators.com </span></p>
-      <p>This agreement will be governed by the laws of the Islamic Republic , without reference to conflict of laws principles. You agree that any litigation relating to this agreement may only be brought in, and shall be subject to the jurisdiction of, any Court of the Islamic Republic.</p>
-      <h2>Terms</h2>
-      <p>By using the services of <span style="font-weight:500;">ioCalculators.com </span>, you agree to observe all of the following conditions and rules:</p>
-      <ul>
-        <li>1. Use of the ioCalculators.com service is at your own risk.</li>
-        <li>2. You bear full responsibility for any data transmitted to ioCalculators.com servers.</li>
-        <li>3. You agree not to use the ioCalculators.com service to upload any illegal materials.</li>
-        <li>4. You agree not to integrate the ioCalculators.com service into your own or 3rd party applications.</li>
-        <li>5. You may use the ioCalculators.com service for any purpose, personal or commercial.</li>
-        <li>6. We reserves the right to change or cease any of services at ioCalculators.com at any time.</li>
-        <li>7. We reserves the right to change the terms of this agreement without notice.</li>
-        <li>8. The ioCalculators.com service does not provide any guarantees.</li>
-      </ul>
-      <h2>Privacy</h2>
-      <ul>
-        <li>9. In order to improve the quality of the ioCalculators.com service, we may save and analyze the metadata of your requests.</li>
-        <li>10. Google collects data and uses cookies for ad personalization and measurement for this site. <a class="google-external-lnk" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Learn how Google collects and uses data</a> You can turn off ad personalization at any time in your Google account settings. Also, we use cookies for statistical purposes. By using this site, you consent to our use of cookies.</li>
-      </ul>
-      <h2>Disclaimer</h2>
-      <ul>
-        <li>The tools provided on IO Calculators, including the Sleep Calculator, are for informational and educational purposes only. While we strive to ensure the accuracy of our calculations, they are based on general algorithms and scientific patterns. These results should not be considered as professional medical advice, diagnosis, or treatment. Please consult with a healthcare professional for any health-related concerns regarding your sleep patterns. IO Calculators is not responsible for any actions taken based on the information provided by our tools.</li>
-      </ul>
-      <h2>About Us</h2>
-      <ul>
-        <li>Welcome to IO Calculators, your go-to destination for fast, reliable, and user-friendly online tools. We understand that in today’s fast-paced world, time and accuracy are everything. That is why we are dedicated to building simple, efficient calculators designed to simplify your daily decisions. Our flagship tool, the "Sleep Calculator," helps you optimize your sleep cycles so you can wake up feeling refreshed and productive. We believe that technology should be accessible and helpful to everyone. Thank you for choosing IO Calculators to help you manage your time better.</li>
-      </ul>
-      <h2>Contact Us</h2>
-      <ul>
-        <li>We love hearing from our users! Whether you have feedback, suggestions for new calculators, or need support with any of our tools, we are here to help.</li>
-        <li><strong>Website &nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;&nbsp;<a href="https://iocalculators.com" target="_blank" rel="noopener" style="color: inherit;">iocalculators.com</a></strong></li>
-        <li>Response Time: We usually respond within 24–48 hours.</li>
-        <li>Feel free to reach out to us at any time</li>
-        <li>Your feedback helps us to improve</li>
-        <li>IO Calculators for everyone.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2><a href="https://iosleepcalculatorplus.com" target="_blank" style="color: inherit; text-decoration: underline !important;"><strong>IO Sleep Calculator Plus</strong></a></h2>
-
-  <div class="address-box">
-    IO Calculators<br>
-    MA. Jinnah Road<br>
-    QUETTA, GPO-87300<br>
-    ISLAMIC REPUBLIC
-  </div>
-
-  <div class="seo-article">
-    <div id="site-footer" class="site-footer-branding">
-      <h2 style="font-size: 18px; margin-top: 10px; margin-bottom: 10px;"><strong>How does it work ?</strong></h2>
-      <script async="async" data-cfasync="false" src="https://pl31222843.profitableratecpmnetwork.com/6bdb5d6b0f1414e0b2dc83879231e73a/invoke.js"></script>
-      <div id="container-6bdb5d6b0f1414e0b2dc83879231e73a"></div>
-
-      <div class="seo-article">
-        <details>
-          <summary><h3><strong><a href="/how-to-find-ideal-bedtime.html" style="color: inherit; text-decoration: none;">How to Use the IO Sleep Calculator to Find Your Ideal Bedtime</a></strong></h3></summary>
-          <p>Achieving a refreshing, energetic morning isn't just about how many hours you spend in bed; it is heavily dependent on understanding your natural sleep cycles. <a href="/how-to-find-ideal-bedtime.html" style="color: #e9dba5;">Read full article →</a></p>
-        </details>
-      </div>
-
-      <div class="seo-article">
-        <details>
-          <summary><h3 id="sleep-cycles-guide"><strong><a href="/how-to-determine-wake-up-time.html" style="color: inherit; text-decoration: none;">How to Use the IO Sleep Calculator to Determine Your Wake-Up Time</a></strong></h3></summary>
-          <p>If you are staying up late to finish a project, studying for an exam, or heading straight to bed right now, figuring out when your alarm should ring can be tricky. <a href="/how-to-determine-wake-up-time.html" style="color: #e9dba5;">Read full article →</a></p>
-        </details>
-      </div>
-
-      <div class="seo-article">
-        <details>
-          <summary><h3><strong><a href="/sleep-well-tips.html" style="color: inherit; text-decoration: none;">Better Rest Before Your Big Day: 5 Simple Ways to Sleep Well</a></strong></h3></summary>
-          <p>The night before a major event, the instinct to head to bed early and "force" yourself to sleep often backfires. <a href="/sleep-well-tips.html" style="color: #e9dba5;">Read full article →</a></p>
-        </details>
-      </div>
-
-      <div class="seo-article">
-        <details>
-          <summary><h3><strong><a href="/how-sleep-cycles-work.html" style="color: inherit; text-decoration: none;">Understanding How Sleep Cycles Work</a></strong></h3></summary>
-          <p>A brief guide to the stages your brain navigates each night, and the science behind why waking up at the end of a cycle makes you feel refreshed. <a href="/how-sleep-cycles-work.html" style="color: #e9dba5;">Read full article →</a></p>
-        </details>
-      </div>
-    </div>
-
-    <div class="footer-copy">
-      © <strong> IO Calculators |</strong>
-      <a href="/privacy-policy.html"><strong>Terms and Privacy Policy</strong></a>
-    </div>
-  </div>
-</div>
-
-<script>
-  function runClockEngine() {
-    const now = new Date();
-    const secs = now.getSeconds(), mins = now.getMinutes(), hrs = now.getHours();
-    document.getElementById('sec-hand').setAttribute('transform', `rotate(${(secs / 60) * 360})`);
-    document.getElementById('min-hand').setAttribute('transform', `rotate(${((mins / 60) * 360) + ((secs / 60) * 6)})`);
-    document.getElementById('hr-hand').setAttribute('transform', `rotate(${((hrs % 12) / 12 * 360) + ((mins / 60) * 30)})`);
-  }
-  setInterval(runClockEngine, 1000);
-  runClockEngine();
-
-  function showPrivacyScreen() {
-    window.scrollTo(0, 0);
-    document.getElementById('view-input').style.display = 'none';
-    document.getElementById('view-results').style.display = 'none';
-    document.getElementById('view-privacy').style.display = 'block';
-    document.getElementById('site-footer').style.display = 'none';
-    document.querySelector('.address-box').style.display = 'block';
-    window.history.pushState({view: 'privacy', time: Date.now()}, 'Privacy', '#privacy');
-  }
-
-  function backToInputsView() {
-    document.getElementById('view-results').style.display = 'none';
-    document.getElementById('view-privacy').style.display = 'none';
-    document.getElementById('site-footer').style.display = 'block';
-    document.querySelector('.address-box').style.display = 'none';
-    document.getElementById('view-input').style.display = 'block';
-    window.scrollTo(0, 0);
-  }
-
-  window.addEventListener('popstate', function() {
-    document.getElementById('view-privacy').style.display = 'none';
-    document.getElementById('view-results').style.display = 'none';
-    document.getElementById('view-input').style.display = 'block';
-    document.getElementById('site-footer').style.display = 'block';
-    document.querySelector('.address-box').style.display = 'none';
-    window.scrollTo(0, 0);
-    window.history.replaceState({view: 'input'}, document.title, window.location.pathname);
-  });
-
-  function compileContinuousDataWheels() {
-    const hrList = document.getElementById('hours-list');
-    const minList = document.getElementById('minutes-list');
-    let hoursBase = [1,2,3,4,5,6,7,8,9,10,11,12];
-    let massiveHoursTrack = [];
-    for (let i = 0; i < 30; i++) massiveHoursTrack.push(...hoursBase);
-    massiveHoursTrack.forEach((hr, idx) => {
-      let itemNode = document.createElement('li');
-      itemNode.innerText = hr;
-      if (idx === 173) itemNode.className = 'selected';
-      hrList.appendChild(itemNode);
-    });
-    let minutesBase = [];
-    for (let m = 0; m <= 59; m++) minutesBase.push(m < 10 ? '0' + m : m.toString());
-    let massiveMinutesTrack = [];
-    for (let i = 0; i < 30; i++) massiveMinutesTrack.push(...minutesBase);
-    massiveMinutesTrack.forEach((min, idx) => {
-      let itemNode = document.createElement('li');
-      itemNode.innerText = min;
-      if (idx === 930) itemNode.className = 'selected';
-      minList.appendChild(itemNode);
-    });
-  }
-
-  function connectScrollSnapProcessors(elementId, datasetLength) {
-    const scroller = document.getElementById(elementId);
-    let cycleResetTask;
-    scroller.addEventListener('scroll', () => {
-      const nodes = scroller.querySelectorAll('li');
-      const rowHeight = 38;
-      let currentCenterIdx = Math.min(Math.round(scroller.scrollTop / rowHeight), nodes.length - 1);
-      nodes.forEach((node, idx) => node.classList.toggle('selected', idx === currentCenterIdx));
-      if (datasetLength > 0) {
-        clearTimeout(cycleResetTask);
-        cycleResetTask = setTimeout(() => {
-          let safetyThreshold = datasetLength * 10;
-          if (currentCenterIdx < safetyThreshold) scroller.scrollTop = (currentCenterIdx + safetyThreshold) * rowHeight;
-          else if (currentCenterIdx >= safetyThreshold * 2) scroller.scrollTop = (currentCenterIdx - safetyThreshold) * rowHeight;
-        }, 140);
-      }
-    }, { passive: true });
-  }
-
-  function processCalculations(mode) {
-    let dateAnchorInstance = new Date();
-    setTimeout(() => {
-      document.getElementById('view-privacy').style.display = 'none';
-      document.getElementById('site-footer').style.display = 'block';
-      document.querySelector('.address-box').style.display = 'none';
-      if (mode === 'bedtime') {
-        const selectedHr = document.querySelector('#scroll-hr li.selected').innerText;
-        const selectedMin = document.querySelector('#scroll-min li.selected').innerText;
-        const selectedAmpm = document.querySelector('#scroll-ampm li.selected').innerText;
-        let hr = parseInt(selectedHr), min = parseInt(selectedMin);
-        if (selectedAmpm === 'PM' && hr !== 12) hr += 12;
-        if (selectedAmpm === 'AM' && hr === 12) hr = 0;
-        dateAnchorInstance.setHours(hr, min, 0, 0);
-        document.getElementById('lbl-title').innerText = "Bedtime";
-        document.getElementById('lbl-desc').innerHTML = `The average human takes 15 minutes to fall asleep.<br>To wake up refreshed at <span style="color:#e9dba5; font-weight:700;">${selectedHr}:${selectedMin} ${selectedAmpm}</span>, you need to go to sleep at one of the following times:`;
-        calculateCycleOutputs(dateAnchorInstance, [555, 465, 375, 285, 195, 105], true);
-      } else {
-        document.getElementById('lbl-title').innerText = "Wake-up time";
-        document.getElementById('lbl-desc').innerHTML = `The average human takes 15 minutes to fall asleep.<br>If you go to sleep right now, you should try to wake up at one of the following times:`;
-        let bufferTime = new Date(dateAnchorInstance.getTime() + (15 * 60000));
-        calculateCycleOutputs(bufferTime, [540, 450, 360, 270, 180, 90], false);
-      }
-      document.getElementById('view-input').style.display = 'none';
-      document.getElementById('view-results').style.display = 'block';
+    function showPrivacyScreen() {
       window.scrollTo(0, 0);
-    }, 200);
-  }
+      document.getElementById('view-input').style.display = 'none';
+      document.getElementById('view-results').style.display = 'none';
+      document.getElementById('view-privacy').style.display = 'block';
+      document.querySelector('.address-box').style.display = 'block';
+      window.history.pushState({ view: 'privacy' }, 'Privacy Policy', '#privacy');
+    }
 
-  window.history.replaceState({view: 'input'}, document.title, window.location.pathname);
+    function backToInputsView() {
+      document.getElementById('view-results').style.display = 'none';
+      document.getElementById('view-privacy').style.display = 'none';
+      document.getElementById('view-input').style.display = 'block';
+      document.querySelector('.address-box').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
 
-  function calculateCycleOutputs(baseDate, sequenceIntervals, isBackwardCalculation) {
-    sequenceIntervals.forEach((totalMinutesOffset, matrixIdx) => {
-      let offsetMillis = totalMinutesOffset * 60000;
-      let finalTargetDate = new Date(isBackwardCalculation ? (baseDate.getTime() - offsetMillis) : (baseDate.getTime() + offsetMillis));
-      let outHr = finalTargetDate.getHours(), outMin = finalTargetDate.getMinutes();
-      let outAmpm = outHr >= 12 ? 'PM' : 'AM';
-      outHr = outHr % 12 || 12;
-      outMin = outMin < 10 ? '0' + outMin : outMin;
-      let resultFormattedString = `${outHr}:${outMin} ${outAmpm}`;
-      if (matrixIdx < 2) document.getElementById(`slot-matrix-${matrixIdx + 1}`).firstChild.textContent = resultFormattedString;
-      else document.getElementById(`slot-matrix-${matrixIdx + 1}`).innerText = resultFormattedString;
+    window.addEventListener('popstate', function () {
+      if (window.location.hash === '#privacy') {
+        showPrivacyScreen();
+      } else {
+        backToInputsView();
+      }
     });
-  }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    compileContinuousDataWheels();
-    connectScrollSnapProcessors('scroll-hr', 12);
-    connectScrollSnapProcessors('scroll-min', 60);
-    connectScrollSnapProcessors('scroll-ampm', 0);
-    document.getElementById('scroll-hr').scrollTop = 173 * 38;
-    document.getElementById('scroll-min').scrollTop = 930 * 38;
-  });
+    function compileContinuousDataWheels() {
+      const hrList = document.getElementById('hours-list');
+      const minList = document.getElementById('minutes-list');
+      const hoursBase = [1,2,3,4,5,6,7,8,9,10,11,12];
+      const massiveHoursTrack = [];
+      for (let i = 0; i < 30; i++) massiveHoursTrack.push(...hoursBase);
+      massiveHoursTrack.forEach((hr, idx) => {
+        const li = document.createElement('li');
+        li.innerText = hr;
+        if (idx === 173) li.className = 'selected';
+        hrList.appendChild(li);
+      });
 
-  function updateTabTitle() {
-    document.title = "Time: " + new Date().toLocaleTimeString();
-  }
-  setInterval(updateTabTitle, 1000);
-</script>
-<script src="https://pl31222842.profitableratecpmnetwork.com/4d/f3/c6/4df3c68ebfc25b1da3e1de7f1ee053dd.js"></script>
-<script src="https://pl31222845.profitableratecpmnetwork.com/32/c0/c3/32c0c3527e10f5feeced6e3ebcb5cbfb.js"></script>
+      const minutesBase = [];
+      for (let m = 0; m <= 59; m++) minutesBase.push(m < 10 ? '0' + m : String(m));
+      const massiveMinutesTrack = [];
+      for (let i = 0; i < 30; i++) massiveMinutesTrack.push(...minutesBase);
+      massiveMinutesTrack.forEach((min, idx) => {
+        const li = document.createElement('li');
+        li.innerText = min;
+        if (idx === 930) li.className = 'selected';
+        minList.appendChild(li);
+      });
+    }
+
+    function connectScrollSnapProcessors(elementId, datasetLength) {
+      const scroller = document.getElementById(elementId);
+      let cycleResetTask;
+      scroller.addEventListener('scroll', () => {
+        const nodes = scroller.querySelectorAll('li');
+        const rowHeight = 38;
+        let currentCenterIdx = Math.round(scroller.scrollTop / rowHeight);
+        if (currentCenterIdx >= nodes.length) currentCenterIdx = nodes.length - 1;
+        nodes.forEach((node, idx) => node.classList.toggle('selected', idx === currentCenterIdx));
+        if (datasetLength > 0) {
+          clearTimeout(cycleResetTask);
+          cycleResetTask = setTimeout(() => {
+            const safetyThreshold = datasetLength * 10;
+            if (currentCenterIdx < safetyThreshold) {
+              scroller.scrollTop = (currentCenterIdx + safetyThreshold) * rowHeight;
+            } else if (currentCenterIdx >= safetyThreshold * 2) {
+              scroller.scrollTop = (currentCenterIdx - safetyThreshold) * rowHeight;
+            }
+          }, 140);
+        }
+      }, { passive: true });
+    }
+
+    function processCalculations(mode) {
+      const dateAnchorInstance = new Date();
+      setTimeout(() => {
+        document.getElementById('view-privacy').style.display = 'none';
+        document.querySelector('.address-box').style.display = 'none';
+        if (mode === 'bedtime') {
+          const selectedHr = document.querySelector('#scroll-hr li.selected').innerText;
+          const selectedMin = document.querySelector('#scroll-min li.selected').innerText;
+          const selectedAmpm = document.querySelector('#scroll-ampm li.selected').innerText;
+          let hr = parseInt(selectedHr, 10);
+          const min = parseInt(selectedMin, 10);
+          if (selectedAmpm === 'PM' && hr !== 12) hr += 12;
+          if (selectedAmpm === 'AM' && hr === 12) hr = 0;
+          dateAnchorInstance.setHours(hr, min, 0, 0);
+          document.getElementById('lbl-title').innerText = 'Bedtime';
+          document.getElementById('lbl-desc').innerHTML = `The average human takes 15 minutes to fall asleep.<br>To wake up refreshed at <span style="color:#e9dba5; font-weight:700;">${selectedHr}:${selectedMin} ${selectedAmpm}</span>, you need to go to sleep at one of the following times:`;
+          calculateCycleOutputs(dateAnchorInstance, [555, 465, 375, 285, 195, 105], true);
+        } else {
+          document.getElementById('lbl-title').innerText = 'Wake-up time';
+          document.getElementById('lbl-desc').innerHTML = `The average human takes 15 minutes to fall asleep.<br>If you go to sleep right now, you should try to wake up at one of the following times:`;
+          const bufferTime = new Date(dateAnchorInstance.getTime() + 15 * 60000);
+          calculateCycleOutputs(bufferTime, [540, 450, 360, 270, 180, 90], false);
+        }
+        document.getElementById('view-input').style.display = 'none';
+        document.getElementById('view-results').style.display = 'block';
+        window.scrollTo(0, 0);
+      }, 150);
+    }
+
+    function calculateCycleOutputs(baseDate, sequenceIntervals, isBackwardCalculation) {
+      sequenceIntervals.forEach((totalMinutesOffset, matrixIdx) => {
+        const offsetMillis = totalMinutesOffset * 60000;
+        const finalTargetDate = new Date(isBackwardCalculation ? (baseDate.getTime() - offsetMillis) : (baseDate.getTime() + offsetMillis));
+        let outHr = finalTargetDate.getHours();
+        const outMin = String(finalTargetDate.getMinutes()).padStart(2, '0');
+        const outAmpm = outHr >= 12 ? 'PM' : 'AM';
+        outHr = outHr % 12 || 12;
+        const formatted = `${outHr}:${outMin} ${outAmpm}`;
+        const el = document.getElementById(`slot-matrix-${matrixIdx + 1}`);
+        if (matrixIdx < 2 && el.firstChild) {
+          el.firstChild.textContent = formatted;
+        } else {
+          el.innerText = formatted;
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      compileContinuousDataWheels();
+      connectScrollSnapProcessors('scroll-hr', 12);
+      connectScrollSnapProcessors('scroll-min', 60);
+      connectScrollSnapProcessors('scroll-ampm', 0);
+      document.getElementById('scroll-hr').scrollTop = 173 * 38;
+      document.getElementById('scroll-min').scrollTop = 930 * 38;
+    });
+  </script>
 </body>
 </html>
