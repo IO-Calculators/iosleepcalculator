@@ -32,7 +32,7 @@
     .header h1 .bold-text::after { content: "💤"; position: absolute; right: -10px; top: -8px; font-size: 0.68rem; animation: starTwinklePulse 1.8s infinite ease-in-out; pointer-events: none; }
     @keyframes starTwinklePulse { 0% { transform: scale(0.8) rotate(0deg); opacity: 0.6; } 50% { transform: scale(1.2) rotate(15deg); opacity: 1; } 100% { transform: scale(0.8) rotate(0deg); opacity: 0.6; } }
 
-    /* Clean AdSense-ready reserved slots */
+    /* Clean AdSense-ready reserved slots (zero Adsterra) */
     .ads-container, .adsense-slot { width: 100%; min-height: 90px; margin: 16px auto 24px; }
 
     .section-title { font-size: 1.25rem; font-weight: 400; margin-bottom: 20px; color: #ffffff; }
@@ -64,9 +64,14 @@
     .secondary-slot-card { background: #0f193e; border-radius: 6px; height: 38px; line-height: 38px; flex: 1; font-size: 0.82rem; font-weight: 600; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.04); text-align: center; white-space: nowrap; }
     .educational-footer-note { font-size: 0.94rem; color: #ffffff; line-height: 1.6; margin-bottom: 30px; text-align: center; padding: 0 14px; }
 
-    .seo-article { max-width: 900px; margin: 32px auto 0; padding: 0 15px; text-align: left; }
-    .seo-article h2 { font-size: 1.55rem; color: #ffffff; margin-bottom: 16px; text-align: center; font-weight: 700; }
-    .seo-article h3 { font-size: 1.15rem; color: #e9dba5; margin: 16px 0 8px; font-weight: 600; }
+    .share-section { margin: 26px auto; }
+    .share-section h3 { font-size: 18px; color: #ffffff; margin-bottom: 14px; }
+    .share-buttons { display: flex; gap: 15px; justify-content: center; align-items: center; }
+    .share-buttons a { width: 50px; height: 50px; background-color: #e8d085; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+    .seo-article { max-width: 900px; margin: 28px auto 0; padding: 0 15px; text-align: left; }
+    .seo-article h2 { font-size: 1.35rem; color: #ffffff; margin-bottom: 14px; text-align: center; font-weight: 700; }
+    .seo-article h3 { font-size: 1.12rem; color: #e9dba5; margin: 14px 0 8px; font-weight: 600; }
     .seo-article p, .seo-article li { font-size: 1rem; line-height: 1.8; color: #f4f4f4; margin-bottom: 12px; }
     .seo-article ul { padding-left: 22px; }
     .seo-article a { color: #e9dba5; text-decoration: underline; }
@@ -89,7 +94,6 @@
   </style>
 
   <script>
-    // Live canvas clock favicon (same as your original)
     (function() {
       const canvas = document.createElement('canvas');
       canvas.width = 64; canvas.height = 64;
@@ -176,6 +180,7 @@
       </h1>
     </div>
 
+    <!-- AdSense Top Slot -->
     <div class="ads-container" data-ad-slot="top-banner"></div>
 
     <div id="view-input" class="view-panel">
@@ -217,24 +222,35 @@
       <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Go back</button>
     </div>
 
-    <div class="adsense-slot" data-ad-slot="article-mid"></div>
+    <div class="share-section">
+      <h3><strong>Share this</strong></h3>
+      <div class="share-buttons">
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://iosleepcalculator.com" target="_blank" rel="noopener" aria-label="Share on Facebook">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="black"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://twitter.com/intent/tweet?url=https://iosleepcalculator.com" target="_blank" rel="noopener" aria-label="Share on X">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="black"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+        <a href="https://wa.me/?text=Check%20this%20out:%20https://iosleepcalculator.com" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+          <svg width="30" height="30" viewBox="0 0 448 512" fill="black"><path d="M380.9 97.1C339 55.1 283.2 32.3 223.9 32.3c-134.4 0-243.6 109.3-243.6 243.6 0 41.3 10.7 81.6 31.1 117.2L0 512l104.9-27.5c34.8 19 74.1 29 119.1 29 134.4 0 243.6-109.3 243.6-243.6 0-59.3-22.8-115.1-64.7-157zm-157 377.1c-38.1 0-75.2-10.2-107.6-29.5l-7.7-4.5-80.1 21 21.4-78.1-5-8.2c-21.2-34.9-32.4-75.4-32.4-116.8 0-123.6 100.6-224.2 224.2-224.2 59.9 0 116.2 23.3 158.5 65.6 42.3 42.3 65.6 98.7 65.6 158.5 0 123.6-100.6 224.2-224.2 224.2zm125.6-168.1c-6.9-3.4-40.8-20.1-47.1-22.4-6.3-2.3-10.9-3.4-15.5 3.4-4.6 6.8-17.7 22.4-21.7 27-4 4.6-8 5.2-14.9 1.7-6.9-3.4-29.2-10.8-55.5-34.3-20.5-18.2-34.3-40.7-38.3-47.5-4-6.8-.4-10.5 3-13.9 3.1-3.1 6.9-8.1 10.3-12.1 3.4-4 4.6-6.8 6.9-11.4 2.3-4.6 1.1-8.5-.6-12-1.7-3.4-15.5-37.4-21.3-51.2-5.6-13.3-11.3-11.5-15.5-11.7-4-.2-8.5-.2-13-.2-4.6 0-12 1.7-18.3 8.5-6.3 6.8-24 23.4-24 57.1 0 33.7 24.5 66.2 28 70.8 3.4 4.6 47.7 73.1 115.5 102.5 16.1 6.9 28.7 11.1 38.6 14.2 16.2 5.2 31 4.5 42.7 2.7 13.1-2 40.8-16.7 46.5-32.8 5.7-16.1 5.7-29.9 4-32.8-1.7-2.9-6.3-4.6-13.1-8z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="adsense-slot" data-ad-slot="mid-banner"></div>
 
     <section class="seo-article" id="guides-section">
-      <h2>How IO Sleep Calculator Works</h2>
+      <h2>How does it work ?</h2>
       <details>
-        <summary><h3>How to Find Your Ideal Bedtime</h3></summary>
+        <summary><h3>How to Use the IO Sleep Calculator to Find Your Ideal Bedtime</h3></summary>
         <p>Human sleep cycles average 90 minutes, plus roughly 15 minutes to fall asleep. Select your wake-up time and tap <strong>Calculate bedtime</strong> to see 5–6 cycle options. <a href="/how-to-find-ideal-bedtime.html">Read full guide</a></p>
       </details>
       <details>
-        <summary><h3>How to Determine Wake-Up Time Right Now</h3></summary>
+        <summary><h3>How to Use the IO Sleep Calculator to Determine Your Wake-Up Time</h3></summary>
         <p>Tap <strong>Calculate wake-up time</strong> to calculate forward from the current time plus a 15-minute drift-off buffer. <a href="/how-to-determine-wake-up-time.html">Read full guide</a></p>
       </details>
       <details>
-        <summary><h3>Understanding How Sleep Cycles Work</h3></summary>
-        <p>Each night moves through N1, N2, N3 (deep sleep), and REM stages. Waking between cycles reduces grogginess. <a href="/how-sleep-cycles-work.html">Read full guide</a></p>
-      </details>
-      <details>
-        <summary><h3>5 Simple Ways to Sleep Well</h3></summary>
+        <summary><h3>Better Rest Before Your Big Day: 5 Simple Ways to Sleep Well</h3></summary>
         <ul>
           <li>Avoid forcing sleep; reset in dim light if awake past 20 minutes.</li>
           <li>Dim screens an hour before bed.</li>
@@ -243,6 +259,14 @@
           <li>Keep a consistent wake-up anchor.</li>
         </ul>
         <p><a href="/sleep-well-tips.html">Read full guide</a></p>
+      </details>
+      <details>
+        <summary><h3>Understanding How Sleep Cycles Work</h3></summary>
+        <p>Each night moves through N1, N2, N3 (deep sleep), and REM stages. Waking between cycles reduces grogginess. <a href="/how-sleep-cycles-work.html">Read full guide</a></p>
+      </details>
+      <details>
+        <summary><h3>Understanding How IO Calculators Works</h3></summary>
+        <p>IO Sleep Calculator aligns sleep and wake-up intervals with natural 90-minute cycles. <a href="/understanding-how-io-calculators-works.html">Read full guide</a></p>
       </details>
     </section>
 
@@ -355,36 +379,4 @@
         }
         document.getElementById('view-input').style.display = 'none';
         document.getElementById('view-results').style.display = 'block';
-        window.scrollTo(0, 0);
-      }, 150);
-    }
-
-    function calculateCycleOutputs(baseDate, sequenceIntervals, isBackwardCalculation) {
-      sequenceIntervals.forEach((totalMinutesOffset, matrixIdx) => {
-        const offsetMillis = totalMinutesOffset * 60000;
-        const finalTargetDate = new Date(isBackwardCalculation ? (baseDate.getTime() - offsetMillis) : (baseDate.getTime() + offsetMillis));
-        let outHr = finalTargetDate.getHours();
-        const outMin = String(finalTargetDate.getMinutes()).padStart(2, '0');
-        const outAmpm = outHr >= 12 ? 'PM' : 'AM';
-        outHr = outHr % 12 || 12;
-        const formatted = `${outHr}:${outMin} ${outAmpm}`;
-        const el = document.getElementById(`slot-matrix-${matrixIdx + 1}`);
-        if (matrixIdx < 2 && el.firstChild) {
-          el.firstChild.textContent = formatted;
-        } else {
-          el.innerText = formatted;
-        }
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      compileContinuousDataWheels();
-      connectScrollSnapProcessors('scroll-hr', 12);
-      connectScrollSnapProcessors('scroll-min', 60);
-      connectScrollSnapProcessors('scroll-ampm', 0);
-      document.getElementById('scroll-hr').scrollTop = 173 * 38;
-      document.getElementById('scroll-min').scrollTop = 930 * 38;
-    });
-  </script>
-</body>
-</html>
+        window.scrollTo(0, 0
