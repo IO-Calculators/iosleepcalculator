@@ -32,7 +32,7 @@
     .header h1 .bold-text::after { content: "💤"; position: absolute; right: -10px; top: -8px; font-size: 0.68rem; animation: starTwinklePulse 1.8s infinite ease-in-out; pointer-events: none; }
     @keyframes starTwinklePulse { 0% { transform: scale(0.8) rotate(0deg); opacity: 0.6; } 50% { transform: scale(1.2) rotate(15deg); opacity: 1; } 100% { transform: scale(0.8) rotate(0deg); opacity: 0.6; } }
 
-    /* Clean AdSense-ready reserved slots (zero border/label clutter) */
+    /* Clean AdSense-ready reserved slots */
     .ads-container, .adsense-slot { width: 100%; min-height: 90px; margin: 16px auto 24px; }
 
     .section-title { font-size: 1.25rem; font-weight: 400; margin-bottom: 20px; color: #ffffff; }
@@ -64,12 +64,6 @@
     .secondary-slot-card { background: #0f193e; border-radius: 6px; height: 38px; line-height: 38px; flex: 1; font-size: 0.82rem; font-weight: 600; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.04); text-align: center; white-space: nowrap; }
     .educational-footer-note { font-size: 0.94rem; color: #ffffff; line-height: 1.6; margin-bottom: 30px; text-align: center; padding: 0 14px; }
 
-    .policy-static-layout { text-align: left; padding: 0 12px; max-width: 900px; margin: 0 auto 30px; }
-    .policy-static-layout h2 { font-size: 1.5rem; color: #e9dba5; font-weight: 600; margin: 22px 0 12px; text-align: center; }
-    .policy-static-layout p, .policy-static-layout li { font-size: 0.95rem; color: #f4f4f4; line-height: 1.65; margin-bottom: 12px; }
-    .policy-static-layout ul { list-style: none; padding: 0; }
-    .policy-static-layout a { color: #e9dba5; text-decoration: underline; }
-
     .seo-article { max-width: 900px; margin: 32px auto 0; padding: 0 15px; text-align: left; }
     .seo-article h2 { font-size: 1.55rem; color: #ffffff; margin-bottom: 16px; text-align: center; font-weight: 700; }
     .seo-article h3 { font-size: 1.15rem; color: #e9dba5; margin: 16px 0 8px; font-weight: 600; }
@@ -82,8 +76,7 @@
     summary::after { content: "→"; font-size: 1.3em; flex-shrink: 0; }
 
     .footer-copy { width: 100%; text-align: center; margin-top: 34px; font-size: 0.9rem; color: #ffffff; }
-    .footer-copy a { color: #ffffff; text-decoration: underline; cursor: pointer; margin-left: 4px; }
-    .address-box { margin-top: 22px; font-size: 0.88rem; color: #e9dba5; line-height: 1.5; text-align: center; display: none; }
+    .footer-copy a { color: #ffffff; text-decoration: underline; margin-left: 4px; }
 
     .clock-container { display: inline-block; position: relative; width: 34px; height: 34px; margin: 0 4px 0 5px; vertical-align: middle; }
 
@@ -96,9 +89,76 @@
   </style>
 
   <script>
-    if (window.location.hash === '#privacy') {
-      document.write('<style>#view-input,#view-results,#guides-section,.ads-container,.adsense-slot{display:none!important}#view-privacy{display:block!important}.address-box{display:block!important}</style>');
-    }
+    // Live canvas clock favicon (same as your original)
+    (function() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 64; canvas.height = 64;
+      const ctx = canvas.getContext('2d');
+      let timeOffset = 0;
+
+      async function syncTime() {
+        try {
+          const response = await fetch('https://worldtimeapi.org/api/ip');
+          const data = await response.json();
+          timeOffset = new Date(data.datetime).getTime() - Date.now();
+        } catch (e) {}
+      }
+      syncTime();
+
+      function drawClock() {
+        const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const faceColor = isDarkMode ? '#f0f0f0' : '#2c2c2c';
+        const borderColor = isDarkMode ? '#888888' : '#a6a6a6';
+        const handColor = isDarkMode ? '#222222' : '#ffffff';
+
+        const now = new Date(Date.now() + timeOffset);
+        const hrs = now.getHours();
+        const min = now.getMinutes();
+        const sec = now.getSeconds();
+
+        ctx.clearRect(0, 0, 64, 64);
+        ctx.beginPath();
+        ctx.arc(32, 32, 30, 0, 2 * Math.PI);
+        ctx.fillStyle = faceColor; ctx.fill();
+        ctx.strokeStyle = borderColor; ctx.lineWidth = 3; ctx.stroke();
+
+        ctx.fillStyle = isDarkMode ? '#444444' : '#d1d1d1';
+        for (let i = 0; i < 12; i++) {
+          const angle = (i * 30) * Math.PI / 180;
+          const x = 32 + Math.cos(angle) * 24;
+          const y = 32 + Math.sin(angle) * 24;
+          ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 2 * Math.PI); ctx.fill();
+        }
+
+        function drawHand(angle, length, width, color) {
+          const rad = (angle - 90) * Math.PI / 180;
+          ctx.beginPath(); ctx.lineWidth = width; ctx.lineCap = 'round';
+          ctx.strokeStyle = color; ctx.moveTo(32, 32);
+          ctx.lineTo(32 + Math.cos(rad) * length, 32 + Math.sin(rad) * length);
+          ctx.stroke();
+        }
+
+        drawHand((hrs % 12) * 30 + min / 2, 16, 4, handColor);
+        drawHand(min * 6, 23, 3, handColor);
+        drawHand(sec * 6, 26, 1.5, '#ff0000');
+
+        ctx.beginPath(); ctx.arc(32, 32, 2.5, 0, 2 * Math.PI);
+        ctx.fillStyle = borderColor; ctx.fill();
+
+        const src = canvas.toDataURL('image/png');
+        const links = document.querySelectorAll("link[rel*='icon']");
+        if (links.length > 0) {
+          links.forEach(el => el.href = src);
+        } else {
+          const link = document.createElement('link');
+          link.rel = 'shortcut icon'; link.href = src;
+          document.head.appendChild(link);
+        }
+      }
+
+      setInterval(drawClock, 1000);
+      drawClock();
+    })();
   </script>
 </head>
 <body>
@@ -116,7 +176,6 @@
       </h1>
     </div>
 
-    <!-- AdSense Top Slot (clean reserved space) -->
     <div class="ads-container" data-ad-slot="top-banner"></div>
 
     <div id="view-input" class="view-panel">
@@ -158,27 +217,6 @@
       <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Go back</button>
     </div>
 
-    <div id="view-privacy" class="view-panel">
-      <div class="policy-static-layout">
-        <h2>Terms and Privacy Policy</h2>
-        <p>This agreement describes the conditions under which IO Sleep Calculator (iosleepcalculator.com) provides its free sleep cycle tools.</p>
-        <h2>Terms</h2>
-        <ul>
-          <li>1. Use of IO Sleep Calculator is at your own risk.</li>
-          <li>2. Do not misuse or attempt to disrupt the service.</li>
-          <li>3. We may update features, guides, or terms as needed.</li>
-        </ul>
-        <h2>Privacy &amp; Cookies</h2>
-        <ul>
-          <li>4. Google and advertising partners may use cookies for measurement and ad personalization after AdSense activation. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Learn how Google uses data</a>.</li>
-        </ul>
-        <h2>Disclaimer &amp; Contact</h2>
-        <p>Calculations are educational estimates based on average 90-minute sleep cycles and are not medical advice. Contact: <a href="mailto:iocalculators@gmail.com">iocalculators@gmail.com</a></p>
-      </div>
-      <button class="btn-action-primary" style="width: 55%; font-size: 0.95rem; padding: 10px;" onclick="backToInputsView()">Back to Calculator</button>
-    </div>
-
-    <!-- AdSense Mid Slot (clean reserved space) -->
     <div class="adsense-slot" data-ad-slot="article-mid"></div>
 
     <section class="seo-article" id="guides-section">
@@ -210,12 +248,7 @@
 
     <div class="footer-copy" id="site-footer">
       © <strong>IO Sleep Calculator |</strong>
-      <a onclick="showPrivacyScreen()"><strong>Terms and Privacy Policy</strong></a>
-    </div>
-
-    <div class="address-box">
-      IO Calculators<br>
-      M.A. Jinnah Road, Quetta, GPO-87300, Pakistan
+      <a href="/privacy-policy.html"><strong>Terms and Privacy Policy</strong></a>
     </div>
   </div>
 
@@ -245,34 +278,11 @@
     setInterval(runClockEngine, 1000);
     runClockEngine();
 
-    function showPrivacyScreen() {
-      window.scrollTo(0, 0);
-      document.getElementById('view-input').style.display = 'none';
-      document.getElementById('view-results').style.display = 'none';
-      document.getElementById('guides-section').style.display = 'none';
-      document.querySelectorAll('.ads-container, .adsense-slot').forEach(el => el.style.display = 'none');
-      document.getElementById('view-privacy').style.display = 'block';
-      document.querySelector('.address-box').style.display = 'block';
-      window.history.pushState({ view: 'privacy' }, 'Privacy Policy', '#privacy');
-    }
-
     function backToInputsView() {
       document.getElementById('view-results').style.display = 'none';
-      document.getElementById('view-privacy').style.display = 'none';
-      document.getElementById('guides-section').style.display = 'block';
-      document.querySelectorAll('.ads-container, .adsense-slot').forEach(el => el.style.display = 'block');
       document.getElementById('view-input').style.display = 'block';
-      document.querySelector('.address-box').style.display = 'none';
       window.scrollTo(0, 0);
     }
-
-    window.addEventListener('popstate', function () {
-      if (window.location.hash === '#privacy') {
-        showPrivacyScreen();
-      } else {
-        backToInputsView();
-      }
-    });
 
     function compileContinuousDataWheels() {
       const hrList = document.getElementById('hours-list');
@@ -325,8 +335,6 @@
     function processCalculations(mode) {
       const dateAnchorInstance = new Date();
       setTimeout(() => {
-        document.getElementById('view-privacy').style.display = 'none';
-        document.querySelector('.address-box').style.display = 'none';
         if (mode === 'bedtime') {
           const selectedHr = document.querySelector('#scroll-hr li.selected').innerText;
           const selectedMin = document.querySelector('#scroll-min li.selected').innerText;
