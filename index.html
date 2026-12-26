@@ -233,18 +233,18 @@
         <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"></path></svg>
       </button>
     </div>
-<!-- Retention Loop Box -->
-<div id="io-retention-box" style="margin-top:18px;padding:16px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(253,224,130,0.28);text-align:center;color:#f8fafc;font-family:inherit;">
-  <p id="io-next-cue" style="margin:0 0 12px;font-size:0.95rem;color:#fde68a;font-weight:500;">
-    Kal raat ke liye alarm ready rakho — 5 sleep cycles (7.5h) ke hisaab se result save ya share karo.
+<!-- Retention Loop Box (Hidden on Home, Visible on Result) -->
+<div id="io-retention-box" style="display:none;margin-top:18px;padding:16px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(232,213,149,0.32);text-align:center;color:#f8fafc;font-family:inherit;">
+  <p id="io-next-cue" style="margin:0 0 12px;font-size:0.95rem;color:#e8d595;font-weight:500;">
+    Set tonight's alarm for 5 sleep cycles (7.5h) — save or share your schedule.
   </p>
 
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-    <button type="button" id="io-share-btn" style="padding:10px 16px;border-radius:10px;border:none;background:#eab308;color:#0f172a;font-weight:700;cursor:pointer;font-size:0.9rem;">
+    <button type="button" id="io-share-btn" style="padding:10px 18px;border-radius:10px;border:none;background:#e8d595;color:#0b1120;font-weight:700;cursor:pointer;font-size:0.92rem;">
       Share My Bedtime
     </button>
 
-    <button type="button" id="io-save-btn" style="padding:10px 16px;border-radius:10px;border:1px solid rgba(253,224,130,0.45);background:transparent;color:#fef08a;font-weight:600;cursor:pointer;font-size:0.9rem;">
+    <button type="button" id="io-save-btn" style="padding:10px 18px;border-radius:10px;border:1px solid rgba(232,213,149,0.55);background:transparent;color:#e8d595;font-weight:600;cursor:pointer;font-size:0.92rem;">
       Save / Bookmark
     </button>
   </div>
@@ -253,6 +253,99 @@
 </div>
 
 <script>
+(function () {
+  const box = document.getElementById("io-retention-box");
+  const cue = document.getElementById("io-next-cue");
+  const shareBtn = document.getElementById("io-share-btn");
+  const saveBtn = document.getElementById("io-save-btn");
+  const hint = document.getElementById("io-save-hint");
+  const cleanUrl = "https://iosleepcalculator.com/";
+
+  function isResultVisible() {
+    const goBackBtn = Array.from(document.querySelectorAll("button")).find(
+      (b) => /go back/i.test(b.textContent || "")
+    );
+    if (!goBackBtn) return false;
+    const rect = goBackBtn.getBoundingClientRect();
+    const style = window.getComputedStyle(goBackBtn);
+    return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
+  }
+
+  function getMode() {
+    const headingText = (document.querySelector("h1, h2")?.textContent || "") + " " + document.body.innerText.slice(0, 600);
+    if (/wake-up time/i.test(headingText) && /go to sleep right now/i.test(headingText)) {
+      return "wakeup";
+    }
+    return "bedtime";
+  }
+
+  function getTimesText() {
+    const slots = Array.from(document.querySelectorAll(".matrix-slot-card, [class*='slot'], [class*='time-card']"))
+      .map((el) => (el.textContent || "").replace(/suggested/i, "").replace(/\s+/g, " ").trim())
+      .filter((t) => /\d{1,2}:\d{2}\s*(AM|PM)/i.test(t));
+    if (slots.length) return slots.slice(0, 2).join(" or ");
+    const matches = (document.body.innerText || "").match(/\b\d{1,2}:\d{2}\s*(?:AM|PM)\b/gi) || [];
+    return matches.slice(0, 2).join(" or ");
+  }
+
+  function syncUI() {
+    const visible = isResultVisible();
+    box.style.display = visible ? "block" : "none";
+    if (!visible) return;
+
+    const mode = getMode();
+    if (mode === "wakeup") {
+      shareBtn.textContent = "Share My Wake-Up Time";
+      cue.textContent = "Going to bed now? Save or share your best 90-minute wake-up times.";
+    } else {
+      shareBtn.textContent = "Share My Bedtime";
+      cue.textContent = "Set tonight's alarm for 5–6 sleep cycles — save or share your bedtimes.";
+    }
+  }
+
+  const observer = new MutationObserver(syncUI);
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+  document.addEventListener("click", () => setTimeout(syncUI, 80));
+  window.addEventListener("load", () => setTimeout(syncUI, 120));
+  syncUI();
+
+  shareBtn?.addEventListener("click", async () => {
+    const mode = getMode();
+    const times = getTimesText();
+    const label = mode === "wakeup" ? "wake-up times" : "bedtimes";
+    const text = times
+      ? `My recommended ${label}: ${times} — check yours on IO Sleep Calculator`
+      : `Check your best ${label} on IO Sleep Calculator`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "IO Sleep Calculator", text, url: cleanUrl });
+        hint.textContent = "Share menu opened.";
+        return;
+      } catch (_) {}
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}: ${cleanUrl}`);
+      hint.textContent = "Clean link copied to clipboard.";
+    } catch (_) {
+      hint.textContent = "Copy the link from your address bar.";
+    }
+  });
+
+  saveBtn?.addEventListener("click", () => {
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isAndroid = /android/i.test(navigator.userAgent);
+    if (isIOS) {
+      hint.textContent = "iPhone/iPad: tap Share, then Add to Home Screen.";
+    } else if (isAndroid) {
+      hint.textContent = "Android Chrome: tap ⋮ menu, then Add to Home screen or Bookmark.";
+    } else {
+      hint.textContent = "Press Ctrl+D (Mac: Cmd+D) to bookmark.";
+    }
+  });
+})();
+</script>
+
 (function () {
   const shareBtn = document.getElementById("io-share-btn");
   const saveBtn = document.getElementById("io-save-btn");
