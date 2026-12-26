@@ -284,10 +284,11 @@
   </div>
 
   <script>
-    function updateTabTitle() {
-      const currentTime = new Date().toLocaleTimeString();
+        function updateTabTitle() {
+      const currentTime = new Date().toLocaleTimeString('en-US', { hour12: true });
       document.title = "Time: " + currentTime;
     }
+
     setInterval(updateTabTitle, 1000);
     updateTabTitle();
 
