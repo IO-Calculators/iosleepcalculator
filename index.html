@@ -235,7 +235,7 @@
       <!-- Retention Loop Box (Hidden on Home, Visible on Result) -->
       <div id="io-retention-box" style="display:none;max-width:520px;margin:18px auto 0;padding:16px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(232,213,149,0.32);text-align:center;color:#f8fafc;font-family:inherit;">
         <p id="io-next-cue" style="margin:0 0 12px;font-size:0.95rem;color:#e8d595;font-weight:500;">
-          Set tonight's alarm for 5 sleep cycles (7.5h) — save or share your schedule.
+          Set tonight's alarm for 5–6 sleep cycles — save, set a reminder, or share.
         </p>
 
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
@@ -243,8 +243,12 @@
             Share My Bedtime
           </button>
 
-          <button type="button" id="io-save-btn" style="padding:10px 18px;border-radius:10px;border:1px solid rgba(232,213,149,0.55);background:transparent;color:#e8d595;font-weight:600;cursor:pointer;font-size:0.92rem;">
-            Save / Bookmark
+          <button type="button" id="io-alarm-btn" style="padding:10px 16px;border-radius:10px;border:1px solid rgba(232,213,149,0.65);background:rgba(232,213,149,0.12);color:#e8d595;font-weight:600;cursor:pointer;font-size:0.92rem;">
+            Add Alarm (.ics)
+          </button>
+
+          <button type="button" id="io-save-btn" style="padding:10px 16px;border-radius:10px;border:1px solid rgba(232,213,149,0.45);background:transparent;color:#e8d595;font-weight:600;cursor:pointer;font-size:0.92rem;">
+            Copy &amp; Save
           </button>
         </div>
 
@@ -336,13 +340,18 @@
       const hint = document.getElementById('io-save-hint');
       if (!box || !shareBtn) return;
       box.style.display = 'block';
-      if (hint) hint.textContent = '';
+      try {
+        const lastSaved = localStorage.getItem('io_last_sleep_schedule');
+        if (hint) hint.textContent = lastSaved ? `Last saved: ${lastSaved}` : '';
+      } catch (_) {
+        if (hint) hint.textContent = '';
+      }
       if (mode === 'wakeup') {
         shareBtn.textContent = 'Share My Wake-Up Time';
-        if (cue) cue.textContent = 'Going to bed now? Save or share your best 90-minute wake-up times.';
+        if (cue) cue.textContent = 'Going to bed now? Save, set a reminder, or share your wake-up times.';
       } else {
         shareBtn.textContent = 'Share My Bedtime';
-        if (cue) cue.textContent = 'Set tonight\'s alarm for 5–6 sleep cycles — save or share your bedtimes.';
+        if (cue) cue.textContent = 'Set tonight\'s alarm for 5–6 sleep cycles — save, set a reminder, or share.';
       }
     }
 
@@ -457,18 +466,42 @@
       document.getElementById('scroll-min').scrollTop = 930 * 38;
 
       const shareBtn = document.getElementById('io-share-btn');
+      const alarmBtn = document.getElementById('io-alarm-btn');
       const saveBtn = document.getElementById('io-save-btn');
       const hint = document.getElementById('io-save-hint');
       const cleanUrl = 'https://iosleepcalculator.com/';
 
+      function getBestTimes() {
+        const t1 = document.getElementById('slot-matrix-1')?.firstChild?.textContent?.trim() || '';
+        const t2 = document.getElementById('slot-matrix-2')?.firstChild?.textContent?.trim() || '';
+        return { t1, t2, joined: [t1, t2].filter(Boolean).join(' or ') };
+      }
+
+      function parseTimeToNextDate(timeStr) {
+        const m = (timeStr || '').match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+        if (!m) return null;
+        let h = parseInt(m[1], 10);
+        const min = parseInt(m[2], 10);
+        const ap = m[3].toUpperCase();
+        if (ap === 'PM' && h !== 12) h += 12;
+        if (ap === 'AM' && h === 12) h = 0;
+        const d = new Date();
+        d.setHours(h, min, 0, 0);
+        if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1);
+        return d;
+      }
+
+      function formatICSDate(d) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+      }
+
       shareBtn?.addEventListener('click', async () => {
         const isWake = /wake-up/i.test(shareBtn.textContent || '');
         const label = isWake ? 'wake-up times' : 'bedtimes';
-        const t1 = document.getElementById('slot-matrix-1')?.firstChild?.textContent?.trim() || '';
-        const t2 = document.getElementById('slot-matrix-2')?.firstChild?.textContent?.trim() || '';
-        const times = [t1, t2].filter(Boolean).join(' or ');
-        const text = times
-          ? `My recommended ${label}: ${times} — check yours on IO Sleep Calculator`
+        const { joined } = getBestTimes();
+        const text = joined
+          ? `My recommended ${label}: ${joined} — check yours on IO Sleep Calculator`
           : `Check your best ${label} on IO Sleep Calculator`;
 
         if (navigator.share) {
@@ -486,12 +519,67 @@
         }
       });
 
-      saveBtn?.addEventListener('click', () => {
-        if (!hint) return;
-        const ua = navigator.userAgent || '';
-        if (/iphone|ipad|ipod/i.test(ua)) hint.textContent = 'iPhone/iPad: tap Share, then Add to Home Screen.';
-        else if (/android/i.test(ua)) hint.textContent = 'Android Chrome: tap ⋮ menu, then Add to Home screen or Bookmark.';
-        else hint.textContent = 'Press Ctrl+D (Mac: Cmd+D) to bookmark.';
+      alarmBtn?.addEventListener('click', () => {
+        const isWake = /wake-up/i.test(shareBtn?.textContent || '');
+        const { t1 } = getBestTimes();
+        const start = parseTimeToNextDate(t1);
+        if (!start) {
+          if (hint) hint.textContent = 'Could not read time — please recalculate.';
+          return;
+        }
+        const end = new Date(start.getTime() + 15 * 60000);
+        const title = isWake ? 'Wake Up (IO Sleep Calculator)' : 'Bedtime (IO Sleep Calculator)';
+        const desc = isWake
+          ? `Best 90-minute cycle wake-up time: ${t1} — ${cleanUrl}`
+          : `Go to sleep now for 5–6 complete cycles: ${t1} — ${cleanUrl}`;
+
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//IO Calculators//IO Sleep Calculator//EN',
+          'BEGIN:VEVENT',
+          `UID:${Date.now()}@iosleepcalculator.com`,
+          `DTSTAMP:${formatICSDate(new Date())}`,
+          `DTSTART:${formatICSDate(start)}`,
+          `DTEND:${formatICSDate(end)}`,
+          `SUMMARY:${title}`,
+          `DESCRIPTION:${desc}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-PT15M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${title}`,
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = isWake ? 'io-wakeup-alarm.ics' : 'io-bedtime-alarm.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        if (hint) hint.textContent = `Alarm reminder downloaded for ${t1}. Tap it to add to your Calendar.`;
+      });
+
+      saveBtn?.addEventListener('click', async () => {
+        const isWake = /wake-up/i.test(shareBtn?.textContent || '');
+        const label = isWake ? 'Wake-up' : 'Bedtime';
+        const { t1, joined } = getBestTimes();
+        const savedText = `${label}: ${joined || t1}`;
+        try {
+          localStorage.setItem('io_last_sleep_schedule', savedText);
+        } catch (_) {}
+        try {
+          await navigator.clipboard.writeText(`${savedText} — ${cleanUrl}`);
+          if (hint) hint.textContent = `Saved & copied: ${savedText}`;
+        } catch (_) {
+          if (hint) hint.textContent = `Saved on this device: ${savedText}`;
+        }
       });
     });
 
