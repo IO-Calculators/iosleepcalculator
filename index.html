@@ -11,10 +11,15 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
 
-  <meta property="og:title" content="IO Sleep Calculator">
-  <meta property="og:description" content="Find out the exact bedtime or wake-up time to feel refreshed.">
+  <meta property="og:title" content="IO Sleep Calculator — Wake Up Without Grogginess">
+  <meta property="og:description" content="Calculate your exact 90-minute bedtime or wake-up cycles and share your schedule in one tap.">
   <meta property="og:url" content="https://iosleepcalculator.com/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://iosleepcalculator.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IO Sleep Calculator — Wake Up Without Grogginess">
+  <meta name="twitter:description" content="Calculate your exact 90-minute bedtime or wake-up cycles and share your schedule in one tap.">
+  <meta name="twitter:image" content="https://iosleepcalculator.com/og-image.png">
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -302,6 +307,8 @@
   </div>
 
   <script>
+    let lastTargetWakeLabel = '';
+
     function updateTabTitle() {
       const currentTime = new Date().toLocaleTimeString('en-US', { hour12: true });
       document.title = "Time: " + currentTime;
@@ -338,7 +345,7 @@
         if (cue) cue.textContent = 'Going to bed now? Share your best 90-minute wake-up times.';
       } else {
         shareBtn.textContent = 'Share My Bedtime';
-        if (cue) cue.textContent = 'Aim for 5–6 complete sleep cycles tonight — share your schedule.';
+        if (cue) cue.textContent = `Aim for 5–6 complete sleep cycles for ${lastTargetWakeLabel || 'your target wake time'} — share your schedule.`;
       }
     }
 
@@ -405,6 +412,7 @@
           const selectedHr = document.querySelector('#scroll-hr li.selected').innerText;
           const selectedMin = document.querySelector('#scroll-min li.selected').innerText;
           const selectedAmpm = document.querySelector('#scroll-ampm li.selected').innerText;
+          lastTargetWakeLabel = `${selectedHr}:${selectedMin} ${selectedAmpm}`;
           let hr = parseInt(selectedHr, 10);
           const min = parseInt(selectedMin, 10);
           if (selectedAmpm === 'PM' && hr !== 12) hr += 12;
@@ -414,6 +422,7 @@
           document.getElementById('lbl-desc').innerHTML = `The average human takes 15 minutes to fall asleep.<br>To wake up refreshed at <span style="color:#e9dba5; font-weight:700;">${selectedHr}:${selectedMin} ${selectedAmpm}</span>, you need to go to sleep at one of the following times:`;
           calculateCycleOutputs(dateAnchorInstance, [555, 465, 375, 285, 195, 105], true);
         } else {
+          lastTargetWakeLabel = '';
           document.getElementById('lbl-title').innerText = "Wake-up time";
           document.getElementById('lbl-desc').innerHTML = `The average human takes 15 minutes to fall asleep.<br>If you go to sleep right now, you should try to wake up at one of the following times:`;
           const bufferTime = new Date(dateAnchorInstance.getTime() + 15 * 60000);
@@ -468,7 +477,10 @@
         const topSlots = [s1, s2].filter(Boolean).join(' or ');
         const otherSlots = [s3, s4, s5, s6].filter(Boolean).join(', ');
 
-        const heading = isWake ? 'My Sleep Cycle Wake-Up Times' : 'My Sleep Cycle Bedtimes';
+        const heading = isWake
+          ? 'My Sleep Cycle Wake-Up Times (going to bed now)'
+          : `My Sleep Cycle Bedtimes${lastTargetWakeLabel ? ` (for ${lastTargetWakeLabel})` : ''}`;
+
         const lines = [
           heading + ':',
           topSlots ? `Best (5–6 cycles): ${topSlots}` : '',
