@@ -456,32 +456,39 @@
       const hint = document.getElementById('io-save-hint');
       const cleanUrl = 'https://iosleepcalculator.com/';
 
-      function getBestTimes() {
-        const t1 = document.getElementById('slot-matrix-1')?.firstChild?.textContent?.trim() || '';
-        const t2 = document.getElementById('slot-matrix-2')?.firstChild?.textContent?.trim() || '';
-        return [t1, t2].filter(Boolean).join(' or ');
-      }
-
       shareBtn?.addEventListener('click', async () => {
         const isWake = /wake-up/i.test(shareBtn.textContent || '');
-        const label = isWake ? 'wake-up times' : 'bedtimes';
-        const times = getBestTimes();
-        const text = times
-          ? `My recommended ${label}: ${times} — check yours on IO Sleep Calculator`
-          : `Check your best ${label} on IO Sleep Calculator`;
+        const s1 = document.getElementById('slot-matrix-1')?.firstChild?.textContent?.trim() || '';
+        const s2 = document.getElementById('slot-matrix-2')?.firstChild?.textContent?.trim() || '';
+        const s3 = document.getElementById('slot-matrix-3')?.textContent?.trim() || '';
+        const s4 = document.getElementById('slot-matrix-4')?.textContent?.trim() || '';
+        const s5 = document.getElementById('slot-matrix-5')?.textContent?.trim() || '';
+        const s6 = document.getElementById('slot-matrix-6')?.textContent?.trim() || '';
+
+        const topSlots = [s1, s2].filter(Boolean).join(' or ');
+        const otherSlots = [s3, s4, s5, s6].filter(Boolean).join(', ');
+
+        const heading = isWake ? 'My Sleep Cycle Wake-Up Times' : 'My Sleep Cycle Bedtimes';
+        const lines = [
+          heading + ':',
+          topSlots ? `Best (5–6 cycles): ${topSlots}` : '',
+          otherSlots ? `Other cycles: ${otherSlots}` : '',
+          `Calculate yours: ${cleanUrl}`
+        ].filter(Boolean);
+        const text = lines.join('\n');
 
         if (navigator.share) {
           try {
-            await navigator.share({ title: 'IO Sleep Calculator', text, url: cleanUrl });
-            if (hint) hint.textContent = 'Share menu opened.';
+            await navigator.share({ title: 'IO Sleep Calculator', text });
+            if (hint) hint.textContent = 'Ready to share with family, friends, or work.';
             return;
           } catch (_) {}
         }
         try {
-          await navigator.clipboard.writeText(`${text}: ${cleanUrl}`);
-          if (hint) hint.textContent = 'Link copied to clipboard.';
+          await navigator.clipboard.writeText(text);
+          if (hint) hint.textContent = 'Schedule copied — paste into WhatsApp, Email, or Slack.';
         } catch (_) {
-          if (hint) hint.textContent = 'Use your browser Share menu to send the link.';
+          if (hint) hint.textContent = 'Use your browser Share menu to send your schedule.';
         }
       });
     });
