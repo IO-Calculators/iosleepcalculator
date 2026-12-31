@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Calculator - IO Calculators</title>
+</head>
+<body>
+<!-- IO Calculators - Sleep Calculator (GitHub Clean Version) -->
+<div id="io-sleep-calc-wrapper">
+<style>
+  #io-sleep-calc-wrapper {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px;
+    box-sizing: border-box;
+    line-height: 1.55;
+  }
+  #io-sleep-calc-wrapper * {
+    box-sizing: border-box;
+  }
+  #io-sleep-calc-wrapper h2 {
+    color: #003366;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 24px 0 8px 0;
+  }
+  #io-sleep-calc-wrapper h3 {
+    color: #003366;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 18px 0 7px 0;
+  }
+  #io-sleep-calc-wrapper p.io-desc,
+  #io-sleep-calc-wrapper p.io-art-p {
+    font-size: 16px;
+    color: #111111;
+    margin: 0 0 14px 0;
+    text-align: justify;
+  }
+  #io-sleep-calc-wrapper a.io-link {
+    color: #004499;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Red Validation Errors */
+  .io-error-list {
+    color: #cc0000;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 12px 0;
+    padding-left: 4px;
+    line-height: 1.5;
+    display: none;
+  }
+
+  /* Result Box Styling */
+  .io-res-container {
+    display: none;
+    margin-bottom: 16px;
+    scroll-margin-top: 75px;
+  }
+  .io-res-header {
+    background-color: #4d7c2b;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .io-copy-btn {
+    background-color: #ffffff;
+    color: #4d7c2b;
+    border: none;
+    border-radius: 2px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .io-copy-btn:hover {
+    background-color: #eef5ea;
+  }
+  .io-res-body {
+    padding: 12px 10px;
+    font-size: 17px;
+    color: #000000;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: none;
+    line-height: 1.65;
+  }
+
+  /* Gray Calculator Box */
+  .io-calc-panel {
+    background-color: #eeeeee;
+    border: 1px solid #bbbbbb;
+    padding: 14px 10px 16px 10px;
+    position: relative;
+    scroll-margin-top: 75px;
+    margin-bottom: 14px;
+  }
+
+  .io-sl-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #111111;
+  }
+  .io-sl-lbl {
+    width: 82px;
+    font-size: 14px;
+    color: #111111;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .io-radio-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .io-radio-stack label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #111111;
+    cursor: pointer;
+  }
+  .io-radio-stack input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #2c5aa0;
+    cursor: pointer;
+  }
+
+  .io-time-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 92px;
+    margin-bottom: 8px;
+    flex-wrap: nowrap;
+  }
+  .io-time-input {
+    width: 96px;
+    max-width: 112px;
+    flex: 0 1 104px;
+    height: 36px;
+    border: 1px solid #486b8a;
+    border-radius: 2px;
+    background-color: #ffffff;
+    font-size: 15px;
+    padding: 4px 6px;
+    color: #000000;
+  }
+  .io-ampm-sel {
+    height: 36px;
+    border: 1px solid #486b8a;
+    border-radius: 2px;
+    background-color: #ffffff;
+    font-size: 14px;
+    padding: 0 4px;
+    color: #000000;
+    flex-shrink: 0;
+  }
+
+  .io-presets-row {
+    display: none;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-left: 92px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .io-presets-row a {
+    color: #004499;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .io-dur-wrap {
+    padding-left: 92px;
+    margin-bottom: 10px;
+  }
+  .io-dur-title {
+    font-size: 14px;
+    color: #111111;
+    margin-bottom: 6px;
+  }
+  .io-dur-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .io-dur-box {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    border: 1px solid #486b8a;
+    border-radius: 2px;
+    background-color: #ffffff;
+    padding: 0 6px;
+  }
+  .io-dur-box input {
+    width: 54px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: #000000;
+    background: transparent;
+  }
+  .io-dur-box span {
+    font-size: 14px;
+    color: #444444;
+    padding-left: 3px;
+  }
+
+  /* Settings Box */
+  .io-settings-panel {
+    display: none;
+    background-color: #f8f8f8;
+    border: 1px solid #cccccc;
+    padding: 12px;
+    margin: 10px 0 12px 0;
+    position: relative;
+  }
+  .io-settings-panel.open {
+    display: block;
+  }
+  .io-settings-head {
+    font-size: 15px;
+    font-weight: bold;
+    color: #003366;
+    margin-bottom: 8px;
+  }
+  .io-settings-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background-color: #cc0000;
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .io-set-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #111111;
+  }
+  .io-set-line:last-child {
+    margin-bottom: 0;
+  }
+  .io-set-input {
+    width: 74px;
+    height: 36px;
+    border: 1px solid #486b8a;
+    border-radius: 2px;
+    background-color: #ffffff;
+    font-size: 15px;
+    padding: 4px 6px;
+    color: #000000;
+  }
+
+  /* Buttons Row */
+  .io-btn-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .io-btn-calc {
+    background-color: #4d7c2b;
+    color: #ffffff;
+    border: 1px solid #3f6821;
+    border-radius: 2px;
+    height: 40px;
+    padding: 0 16px 0 20px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .io-btn-calc:hover {
+    background-color: #416a23;
+  }
+  .io-play-circle {
+    width: 22px;
+    height: 22px;
+    background-color: rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .io-play-triangle {
+    width: 0;
+    height: 0;
+    border-top: 5.5px solid transparent;
+    border-bottom: 5.5px solid transparent;
+    border-left: 9px solid #ffffff;
+    margin-left: 2px;
+  }
+  .io-btn-clear {
+    background-color: #9e9e9e;
+    color: #ffffff;
+    border: 1px solid #8c8c8c;
+    border-radius: 2px;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .io-btn-clear:hover {
+    background-color: #8b8b8b;
+  }
+  .io-settings-link {
+    color: #004499;
+    text-decoration: underline;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 2px;
+  }
+
+  /* Result Cards inside body */
+  .io-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .io-main-card {
+    background-color: #eef7ea;
+    border: 1px solid #b6d8a8;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .io-main-card strong {
+    display: block;
+    font-size: 20px;
+    color: #2e7d32;
+  }
+  .io-main-card span {
+    font-size: 13px;
+    color: #333333;
+  }
+  .io-alt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 6px;
+    margin: 8px 0 10px 0;
+  }
+  .io-alt-card {
+    background-color: #f5f5f5;
+    border: 1px solid #cccccc;
+    padding: 7px 6px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #111111;
+  }
+  .io-alt-card span {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #555555;
+  }
+  .io-single-ans {
+    font-size: 19px;
+    color: #111111;
+  }
+  .io-single-ans b {
+    color: #2e7d32;
+    font-size: 21px;
+  }
+
+  /* CDC Sleep Table */
+  .io-sleep-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 22px 0;
+    font-size: 15px;
+    border: 1px solid #cccccc;
+  }
+  .io-sleep-table th {
+    background-color: #2c5aa0;
+    color: #ffffff;
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 16px;
+    border: 1px solid #2c5aa0;
+  }
+  .io-sleep-table td {
+    padding: 7px 10px;
+    border: 1px solid #dddddd;
+    vertical-align: top;
+    color: #111111;
+  }
+  .io-sleep-table tr:nth-child(even) td {
+    background-color: #f5f5f5;
+  }
+  .io-sleep-table tr:nth-child(odd) td {
+    background-color: #ffffff;
+  }
+
+  @media (max-width: 520px) {
+    .io-time-row,
+    .io-presets-row,
+    .io-dur-wrap {
+      padding-left: 0;
+    }
+    .io-main-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+  <!-- ==================== 1. SLEEP CYCLE CALCULATOR ==================== -->
+  <h2>Sleep Cycle Calculator</h2>
+  <p class="io-desc">Find the best bedtime or wake-up time aligned with natural sleep cycles so you can wake up feeling refreshed. Use the Settings option to customize your average cycle length or the time it takes you to fall asleep.</p>
+
+  <div id="io-err-sc" class="io-error-list"></div>
+
+  <div id="io-res-sc" class="io-res-container">
+    <div class="io-res-header">
+      <span>Result</span>
+      <button type="button" class="io-copy-btn" onclick="ioSlCopy('sc', this)">Copy</button>
+    </div>
+    <div id="io-res-sc-body" class="io-res-body"></div>
+  </div>
+
+  <div id="io-panel-sc" class="io-calc-panel">
+    <div class="io-sl-row">
+      <span class="io-sl-lbl">I want to</span>
+      <div class="io-radio-stack">
+        <label><input type="radio" name="ioScMode" value="wake" checked onchange="ioSlSyncPresets('sc')"> wake up at</label>
+        <label><input type="radio" name="ioScMode" value="bed" onchange="ioSlSyncPresets('sc')"> go to bed at</label>
+      </div>
+    </div>
+
+    <div class="io-time-row">
+      <input type="text" id="io-sc-time" class="io-time-input" value="6:00" aria-label="Time">
+      <select id="io-sc-ap" class="io-ampm-sel" aria-label="AM or PM">
+        <option value="AM" selected>AM</option>
+        <option value="PM">PM</option>
+      </select>
+    </div>
+
+    <div id="io-sc-presets" class="io-presets-row">
+      <a onclick="ioSlApplyPreset('sc', 0)">Now</a>
+      <a onclick="ioSlApplyPreset('sc', 30)">30 minutes later</a>
+      <a onclick="ioSlApplyPreset('sc', 60)">1 hour later</a>
+    </div>
+
+    <div id="io-sc-settings" class="io-settings-panel">
+      <button type="button" class="io-settings-close" onclick="ioSlToggleSettings(false)" aria-label="Close Settings">&times;</button>
+      <div class="io-settings-head">Settings</div>
+      <div class="io-set-line">
+        <span>My sleep cycle length is</span>
+        <input type="number" id="io-sc-cycle" class="io-set-input" min="30" max="180" value="90">
+        <span>minutes</span>
+      </div>
+      <div class="io-set-line">
+        <span>It takes me</span>
+        <input type="number" id="io-sc-lat" class="io-set-input" min="0" max="120" value="15">
+        <span>minutes to fall asleep</span>
+      </div>
+    </div>
+
+    <div class="io-btn-row">
+      <button type="button" class="io-btn-calc" onclick="ioSlCalcCycle()">
+        Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+      </button>
+      <button type="button" class="io-btn-clear" onclick="ioSlClearCycle()">Clear</button>
+      <a class="io-settings-link" onclick="ioSlToggleSettings()">Settings</a>
+    </div>
+  </div>
+
+  <!-- ==================== 2. SLEEP LENGTH CALCULATOR ==================== -->
+  <h2>Sleep Length Calculator</h2>
+  <p class="io-desc">Calculate when to go to bed or wake up based on your target sleep duration. If you already know your bedtime and wake-up time and want to measure total hours slept, try our <a href="https://www.iocalculators.com/sleep-calculator.html" class="io-link" target="_blank" rel="noopener">Sleep Calculator</a> and subtract the minutes it took you to fall asleep.</p>
+
+  <div id="io-err-sl" class="io-error-list"></div>
+
+  <div id="io-res-sl" class="io-res-container">
+    <div class="io-res-header">
+      <span>Result</span>
+      <button type="button" class="io-copy-btn" onclick="ioSlCopy('sl', this)">Copy</button>
+    </div>
+    <div id="io-res-sl-body" class="io-res-body"></div>
+  </div>
+
+  <div id="io-panel-sl" class="io-calc-panel">
+    <div class="io-sl-row">
+      <span class="io-sl-lbl">I want to</span>
+      <div class="io-radio-stack">
+        <label><input type="radio" name="ioSlMode" value="wake" checked onchange="ioSlSyncPresets('sl')"> wake up at</label>
+        <label><input type="radio" name="ioSlMode" value="bed" onchange="ioSlSyncPresets('sl')"> go to bed at</label>
+      </div>
+    </div>
+
+    <div class="io-time-row">
+      <input type="text" id="io-sl-time" class="io-time-input" value="6:00" aria-label="Time">
+      <select id="io-sl-ap" class="io-ampm-sel" aria-label="AM or PM">
+        <option value="AM" selected>AM</option>
+        <option value="PM">PM</option>
+      </select>
+    </div>
+
+    <div id="io-sl-presets" class="io-presets-row">
+      <a onclick="ioSlApplyPreset('sl', 0)">Now</a>
+      <a onclick="ioSlApplyPreset('sl', 30)">30 minutes later</a>
+      <a onclick="ioSlApplyPreset('sl', 60)">1 hour later</a>
+    </div>
+
+    <div class="io-dur-wrap">
+      <div class="io-dur-title">I want to sleep for</div>
+      <div class="io-dur-row">
+        <div class="io-dur-box">
+          <input type="number" id="io-sl-dur-h" min="0" max="24" value="7" aria-label="Hours">
+          <span>hours</span>
+        </div>
+        <div class="io-dur-box">
+          <input type="number" id="io-sl-dur-m" min="0" max="59" value="30" aria-label="Minutes">
+          <span>minutes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="io-btn-row">
+      <button type="button" class="io-btn-calc" onclick="ioSlCalcLength()">
+        Calculate <span class="io-play-circle"><span class="io-play-triangle"></span></span>
+      </button>
+      <button type="button" class="io-btn-clear" onclick="ioSlClearLength()">Clear</button>
+    </div>
+  </div>
+
+  <!-- ==================== DETAILED ORIGINAL ARTICLE ==================== -->
+  <div id="io-sleep-article">
+    <p class="io-art-p">Sleep is a natural, recurring biological state in which both the body and mind enter deep rest. During this period, muscle activity slows down, awareness of the outside environment drops, and the brain shifts focus from reacting to external stimuli to internal repair and memory consolidation. Although sleep looks passive from the outside, the body performs essential recovery work throughout the night.</p>
+
+    <h3>Understanding Sleep Cycles</h3>
+    <p class="io-art-p">A healthy night of rest is built around repeating sleep cycles that move smoothly between <strong>non-REM</strong> (non-rapid eye movement) and <strong>REM</strong> (rapid eye movement) sleep. Your body coordinates these cycles through the <strong>circadian rhythm</strong>—an internal 24-hour clock driven by hormones and external light cues such as sunrise and sunset.</p>
+    <p class="io-art-p">When your routine changes abruptly, such as flying across multiple time zones or working rotating night shifts, this internal clock becomes temporarily out of sync with local time. That mismatch (commonly felt as jet lag) can make you feel tired during the day and wide awake at night. Artificial light, caffeine, irregular naps, work schedules, and genetics can all shift how easily your sleep stays aligned with your circadian rhythm.</p>
+
+    <h3>Non-REM and REM Sleep Stages</h3>
+    <p class="io-art-p">For most adults, one complete cycle lasts roughly <strong>90 minutes</strong> and repeats <strong>4 to 6 times</strong> per night. Non-REM sleep and REM sleep serve very different biological purposes:</p>
+    <p class="io-art-p"><strong>Non-REM and Deep (Slow-Wave) Sleep:</strong> Every cycle begins in non-REM sleep before progressing into slow-wave, or deep, sleep. During this restorative phase, heart rate slows, core body temperature drops, and the brain consumes less energy while replenishing adenosine triphosphate (ATP)—the primary fuel molecule for cells. Deep sleep is also when growth hormone is released, making it critical for physical repair, muscle recovery, and healthy development.</p>
+    <p class="io-art-p"><strong>REM Sleep:</strong> Accounting for a smaller share of total rest, REM sleep is marked by rapid eye movements, vivid dreaming, and temporary muscle stillness that keeps you from physically acting out dreams. Consistently missing REM sleep can contribute to irritability, poor focus, and heightened stress. After nights of lost REM sleep, the body often responds with <em>REM rebound</em>—entering REM sooner and staying in it longer to catch up.</p>
+
+    <h3>What Determines Sleep Quality?</h3>
+    <p class="io-art-p">Total hours in bed tell only part of the story. True sleep quality reflects how quickly you drift off, how rarely you wake up during the night, and how alert and refreshed you feel in the morning. When sleep is fragmented, the body struggles to complete smooth transitions between light, deep, and REM stages.</p>
+    <p class="io-art-p">To support strong sleep quality, your sleep schedule should work with your circadian clock rather than against it. In well-timed rest, peak melatonin secretion and your lowest core body temperature naturally happen after the midpoint of the night and before you wake up.</p>
+
+    <h2>How Much Sleep Do You Need?</h2>
+    <p class="io-art-p">Sleep requirements vary from person to person depending on age, activity level, stress, and overall health. A practical sign that you are getting enough sleep is waking up ready for the day without relying on constant caffeine or struggling with daytime drowsiness.</p>
+    <p class="io-art-p">Sleep duration naturally shifts across life stages: newborns spend most of the day asleep, and total hours gradually decline through childhood and adolescence until patterns settle closer to adult ranges. Below is the CDC reference table for recommended daily sleep by age group:</p>
+
+    <table class="io-sleep-table">
+      <thead>
+        <tr>
+          <th style="width: 34%;">Age Group</th>
+          <th style="width: 66%;">Recommended Hours of Sleep Per Day</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>0–3 months</strong></td><td>14–17 hours</td></tr>
+        <tr><td><strong>4–12 months</strong></td><td>12–16 hours per 24 hours (including naps)</td></tr>
+        <tr><td><strong>1–2 years</strong></td><td>11–14 hours per 24 hours (including naps)</td></tr>
+        <tr><td><strong>3–5 years</strong></td><td>10–13 hours per 24 hours (including naps)</td></tr>
+        <tr><td><strong>6–12 years</strong></td><td>9–12 hours per 24 hours</td></tr>
+        <tr><td><strong>13–18 years</strong></td><td>8–10 hours per 24 hours</td></tr>
+        <tr><td><strong>18–60 years</strong></td><td>7 or more hours per night</td></tr>
+        <tr><td><strong>61–64 years</strong></td><td>7–9 hours</td></tr>
+        <tr><td><strong>65 years and older</strong></td><td>7–8 hours</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<script>
+(function() {
+  const DAY = 1440;
+  const ioSlCopyCache = { sc: "", sl: "" };
+
+  function parseTime12(str, ampm) {
+    const clean = (str || "").trim();
+    const m = clean.match(/^(\d{1,2})(?::(\d{1,2}))?$/);
+    if (!m) return null;
+    const hr = parseInt(m[1], 10);
+    const min = m[2] ? parseInt(m[2], 10) : 0;
+    if (hr < 1 || hr > 12 || min < 0 || min > 59) return null;
+    const hr24 = (hr % 12) + (ampm === "PM" ? 12 : 0);
+    return hr24 * 60 + min;
+  }
+
+  function fmtMins(mins) {
+    const m = ((mins % DAY) + DAY) % DAY;
+    const h24 = Math.floor(m / 60);
+    const min = m % 60;
+    const ap = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 || 12;
+    return h12 + ":" + String(min).padStart(2, "0") + " " + ap;
+  }
+
+  function scrollToEl(el) {
+    setTimeout(() => {
+      const rect = el.getBoundingClientRect();
+      const top = rect.top + window.pageYOffset - 75;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }, 30);
+  }
+
+  function showErr(errId, resId, msg) {
+    const errEl = document.getElementById(errId);
+    const resEl = document.getElementById(resId);
+    resEl.style.display = "none";
+    errEl.textContent = msg;
+    errEl.style.display = "block";
+    scrollToEl(errEl);
+  }
+
+  function hideErr(errId) {
+    const errEl = document.getElementById(errId);
+    errEl.style.display = "none";
+    errEl.textContent = "";
+  }
+
+  window.ioSlSyncPresets = function(which) {
+    const radioName = which === "sc" ? "ioScMode" : "ioSlMode";
+    const presetId = which === "sc" ? "io-sc-presets" : "io-sl-presets";
+    const mode = document.querySelector('input[name="' + radioName + '"]:checked').value;
+    document.getElementById(presetId).style.display = mode === "bed" ? "flex" : "none";
+  };
+
+  window.ioSlApplyPreset = function(which, addMins) {
+    const now = new Date();
+    const total = ((now.getHours() * 60 + now.getMinutes() + addMins) % DAY + DAY) % DAY;
+    const h24 = Math.floor(total / 60);
+    const ap = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 || 12;
+    const timeStr = h12 + ":" + String(total % 60).padStart(2, "0");
+
+    if (which === "sc") {
+      document.getElementById("io-sc-time").value = timeStr;
+      document.getElementById("io-sc-ap").value = ap;
+    } else {
+      document.getElementById("io-sl-time").value = timeStr;
+      document.getElementById("io-sl-ap").value = ap;
+    }
+  };
+
+  window.ioSlToggleSettings = function(forceState) {
+    const panel = document.getElementById("io-sc-settings");
+    if (typeof forceState === "boolean") {
+      panel.classList.toggle("open", forceState);
+    } else {
+      panel.classList.toggle("open");
+    }
+  };
+
+  window.ioSlCalcCycle = function() {
+    const mode = document.querySelector('input[name="ioScMode"]:checked').value;
+    const raw = document.getElementById("io-sc-time").value.trim();
+    const ap = document.getElementById("io-sc-ap").value;
+    const base = parseTime12(raw, ap);
+
+    if (base === null) {
+      showErr("io-err-sc", "io-res-sc", "Please enter a valid time (e.g., 6:00 AM).");
+      return;
+    }
+    hideErr("io-err-sc");
+
+    const cycle = Math.max(30, parseInt(document.getElementById("io-sc-cycle").value, 10) || 90);
+    const lat = Math.max(0, parseInt(document.getElementById("io-sc-lat").value, 10) || 0);
+    const timeStr = fmtMins(base);
+
+    const calcTime = (c) => fmtMins(mode === "wake" ? base - (c * cycle + lat) : base + lat + c * cycle);
+    const mainHtml = [5, 6].map(c =>
+      `<div class="io-main-card"><strong>${calcTime(c)}</strong><span>${c} sleep cycles</span></div>`
+    ).join("");
+    const altHtml = [7, 4, 3, 2, 1].map(c =>
+      `<div class="io-alt-card">${calcTime(c)}<span>${c} ${c === 1 ? "cycle" : "cycles"}</span></div>`
+    ).join("");
+
+    const lead = mode === "wake"
+      ? `To wake up refreshed at <b>${timeStr}</b>, go to bed at one of these recommended times:`
+      : `If you go to bed at <b>${timeStr}</b>, set your alarm for one of these recommended times:`;
+
+    const bodyEl = document.getElementById("io-res-sc-body");
+    bodyEl.innerHTML = `
+      <div>${lead}</div>
+      <div class="io-main-grid">${mainHtml}</div>
+      <div style="font-weight:bold;margin-top:6px;">Other cycle options:</div>
+      <div class="io-alt-grid">${altHtml}</div>
+      <div style="font-size:13px;color:#444444;">Based on <b>${cycle}-minute</b> cycles and a <b>${lat}-minute</b> fall-asleep buffer.</div>
+    `;
+    ioSlCopyCache.sc = bodyEl.innerText.trim();
+
+    document.getElementById("io-res-sl").style.display = "none";
+    const resBox = document.getElementById("io-res-sc");
+    resBox.style.display = "block";
+    scrollToEl(resBox);
+  };
+
+  window.ioSlClearCycle = function() {
+    document.getElementById("io-sc-time").value = "6:00";
+    document.getElementById("io-sc-ap").value = "AM";
+    document.getElementById("io-sc-cycle").value = "90";
+    document.getElementById("io-sc-lat").value = "15";
+    hideErr("io-err-sc");
+    document.getElementById("io-res-sc").style.display = "none";
+  };
+
+  window.ioSlCalcLength = function() {
+    const mode = document.querySelector('input[name="ioSlMode"]:checked').value;
+    const raw = document.getElementById("io-sl-time").value.trim();
+    const ap = document.getElementById("io-sl-ap").value;
+    const base = parseTime12(raw, ap);
+
+    if (base === null) {
+      showErr("io-err-sl", "io-res-sl", "Please enter a valid time (e.g., 6:00 AM).");
+      return;
+    }
+    hideErr("io-err-sl");
+
+    const durH = Math.max(0, parseInt(document.getElementById("io-sl-dur-h").value, 10) || 0);
+    const durM = Math.max(0, parseInt(document.getElementById("io-sl-dur-m").value, 10) || 0);
+    const dur = durH * 60 + durM;
+    const ans = fmtMins(mode === "wake" ? base - dur : base + dur);
+
+    const bodyEl = document.getElementById("io-res-sl-body");
+    bodyEl.innerHTML = mode === "wake"
+      ? `<div class="io-single-ans">You should go to bed at: <b>${ans}</b></div>`
+      : `<div class="io-single-ans">You should wake up at: <b>${ans}</b></div>`;
+    ioSlCopyCache.sl = bodyEl.innerText.trim();
+
+    document.getElementById("io-res-sc").style.display = "none";
+    const resBox = document.getElementById("io-res-sl");
+    resBox.style.display = "block";
+    scrollToEl(resBox);
+  };
+
+  window.ioSlClearLength = function() {
+    document.getElementById("io-sl-time").value = "6:00";
+    document.getElementById("io-sl-ap").value = "AM";
+    document.getElementById("io-sl-dur-h").value = "7";
+    document.getElementById("io-sl-dur-m").value = "30";
+    hideErr("io-err-sl");
+    document.getElementById("io-res-sl").style.display = "none";
+  };
+
+  window.ioSlCopy = function(which, btn) {
+    const text = ioSlCopyCache[which] || "";
+    if (!text) return;
+    const done = () => {
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  };
+
+  function fallbackCopy(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  ioSlSyncPresets("sc");
+  ioSlSyncPresets("sl");
+})();
+</script>
+</div>
+</body>
+</html>
